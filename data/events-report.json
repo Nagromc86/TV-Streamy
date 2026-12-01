@@ -66,7 +66,7 @@
   },
   "LaLiga": {
    "ok": true,
-   "n": 34,
+   "n": 33,
    "keys": [
     "id",
     "uid",
@@ -82,7 +82,7 @@
   },
   "Serie A": {
    "ok": true,
-   "n": 32,
+   "n": 30,
    "keys": [
     "id",
     "uid",
@@ -114,8 +114,18 @@
   },
   "Coupe de France": {
    "ok": true,
-   "n": 0,
-   "keys": []
+   "n": 32,
+   "keys": [
+    "id",
+    "uid",
+    "date",
+    "name",
+    "shortName",
+    "season",
+    "competitions",
+    "status",
+    "links"
+   ]
   },
   "Coupe du monde": {
    "ok": true,
@@ -129,7 +139,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 137,
+   "n": 133,
    "keys": [
     "id",
     "uid",
@@ -144,7 +154,7 @@
   },
   "NFL": {
    "ok": true,
-   "n": 46,
+   "n": 45,
    "keys": [
     "id",
     "uid",
@@ -161,7 +171,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 160,
+   "n": 165,
    "keys": [
     "id",
     "uid",
@@ -452,8 +462,8 @@
   ],
   "LaLiga": [
    {
-    "name": "Getafe at Espanyol",
-    "date": "2026-11-30T20:00Z",
+    "name": "Real Madrid at Real Sociedad",
+    "date": "2026-12-02T18:00Z",
     "season": {
      "year": 2026,
      "type": 14357,
@@ -480,7 +490,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "4-3-6",
+       "summary": "7-1-6",
        "abbreviation": "Total"
       }
      ]
@@ -489,8 +499,8 @@
   ],
   "Serie A": [
    {
-    "name": "Atalanta at Lecce",
-    "date": "2026-11-30T17:30Z",
+    "name": "AS Roma at Bologna",
+    "date": "2026-12-04T19:45Z",
     "season": {
      "year": 2026,
      "type": 14240,
@@ -517,7 +527,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "3-1-8",
+       "summary": "5-4-4",
        "abbreviation": "Total"
       }
      ]
@@ -561,13 +571,40 @@
     }
    }
   ],
-  "Coupe de France": [],
+  "Coupe de France": [
+   {
+    "name": "Angers at Bayonne",
+    "date": "2026-12-19T20:00Z",
+    "season": {
+     "year": 2026,
+     "type": 14637,
+     "slug": "round-of-64"
+    },
+    "notes": [],
+    "competitor0": {
+     "team": [
+      "id",
+      "uid",
+      "abbreviation",
+      "displayName",
+      "shortDisplayName",
+      "name",
+      "location",
+      "color",
+      "alternateColor",
+      "isActive",
+      "logo",
+      "links"
+     ]
+    }
+   }
+  ],
   "Coupe du monde": [],
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "Washington Wizards at Charlotte Hornets",
-    "date": "2026-12-01T00:00Z",
+    "name": "Indiana Pacers at Cleveland Cavaliers",
+    "date": "2026-12-02T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -600,17 +637,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "4-14"
+       "summary": "9-11"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "3-7"
+       "summary": "7-4"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "1-7"
+       "summary": "2-7"
       }
      ]
     }
@@ -618,8 +655,8 @@
   ],
   "NFL": [
    {
-    "name": "Carolina Panthers at Tampa Bay Buccaneers",
-    "date": "2026-12-01T01:15Z",
+    "name": "Kansas City Chiefs at Los Angeles Rams",
+    "date": "2026-12-04T01:15Z",
     "season": {
      "year": 2026,
      "type": 2,
@@ -655,17 +692,17 @@
        "name": "overall",
        "abbreviation": "Any",
        "type": "total",
-       "summary": "3-7"
+       "summary": "7-4"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "1-4"
+       "summary": "3-3"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "2-3"
+       "summary": "4-1"
       }
      ]
     }
@@ -673,8 +710,8 @@
   ],
   "NHL": [
    {
-    "name": "Ottawa Senators at Nashville Predators",
-    "date": "2026-11-30T18:00Z",
+    "name": "Calgary Flames at Detroit Red Wings",
+    "date": "2026-12-02T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -710,19 +747,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "14-6-6"
+       "summary": "10-13-3"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "7-3-3"
+       "summary": "5-8-1"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "7-3-3"
+       "summary": "5-5-2"
       }
      ]
     }
@@ -748,7 +785,7 @@
        "name": "overall",
        "abbreviation": "TOT",
        "type": "total",
-       "summary": "19-7-0"
+       "summary": "18-8-0"
       }
      ]
     }
