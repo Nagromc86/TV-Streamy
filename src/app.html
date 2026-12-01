@@ -1198,13 +1198,34 @@ function castNext(c){
   if(c.step<=2&&c.dev.type==='dlna'){c.step=2;return Object.assign({},c.args,{direct:true,subsOn:false,subtitles:[]})}
   return null;
 }
-function finishCast(c,ended){if(c.done)return;c.done=true;if(NATIVE)nat('castControl',{action:'release'}).catch(function(){});if(CAST===c)CAST=null;clearTimeout(castT);paintCast();c.res({positionMs:c.pos,durationMs:c.dur,ended:!!ended})}
+function castSaveProg(c,sync){
+  if(!c||c.o.live||!c.o.progKey||c.pos<10000)return;
+  var meta={};try{meta=JSON.parse(c.o.progMeta||'{}')}catch(e){}
+  saveProgress(c.o.progKey,{positionMs:c.pos,durationMs:c.dur},meta,!sync);
+  if(meta.kind==='ep'){seriesProg(meta,Date.now());if(sync)saveUser();else if(S.activeId){userPend={id:S.activeId,pid:S.profileId,u:USER};flushUser()}}
+}
+document.addEventListener('visibilitychange',function(){if(document.hidden&&CAST&&CAST.seen)castSaveProg(CAST,true)});
+function finishCast(c,ended){if(c.done)return;c.done=true;
+  var want=c.args&&c.args.startMs||0;if(!ended&&want&&!c.userSeek&&!c.resumed&&c.pos<want)c.pos=want;
+  if(NATIVE)nat('castControl',{action:'release'}).catch(function(){});if(CAST===c)CAST=null;clearTimeout(castT);paintCast();c.res({positionMs:c.pos,durationMs:c.dur,ended:!!ended})}
 function castPoll(){
   clearTimeout(castT);var c=CAST;if(!c)return;
   nat('castStatus').then(function(r){
     if(CAST!==c)return;
     var st=r.state;
-    if(st==='playing'||st==='paused'){c.seen=true;c.miss=0;if(r.positionMs)c.pos=r.positionMs;if(r.durationMs)c.dur=r.durationMs}
+    if(st==='playing'||st==='paused'){c.seen=true;c.miss=0;var now=Date.now();
+      if(r.positionMs){c.pos=r.positionMs;c.real=true}
+      else if(st==='playing'&&c.lastPoll&&!c.real)c.pos+=Math.min(5000,now-c.lastPoll); /* TV that gives no position: count the time watched */
+      c.lastPoll=now;if(r.durationMs)c.dur=r.durationMs;
+      /* resume: many DLNA TVs ignore the first jump and start from the beginning → jump again (3 tries at most) */
+      var want=c.args&&c.args.startMs||0;
+      if(want>30000&&!c.o.live&&!c.userSeek&&!c.resumed&&c.real){
+        if(r.positionMs>=want-30000)c.resumed=true;
+        else if((c.reseek||0)<3&&now-(c.lastSeek||0)>5000){c.reseek=(c.reseek||0)+1;c.lastSeek=now;nat('castControl',{action:'seek',ms:want}).catch(function(){})}
+      }
+      /* the position is kept every 15 s: if the phone closes the app during the cast, playback resumes at the right place */
+      if(!c.o.live&&c.o.progKey&&(c.resumed||!want||!c.real)&&now-(c.lastSave||0)>15000){c.lastSave=now;castSaveProg(c,false)}
+    }else c.lastPoll=0;
     if(st!=='unreachable')c.state=st;if(r.relayHits!=null)c.hits=Math.max(c.hits||0,r.relayHits);if(r.relayErr)c.rerr=r.relayErr;
     if(st==='finished'){finishCast(c,true);return}
     /* DLNA: the video goes through the phone first; if the TV does not start it, it gets the provider's address directly */
@@ -1233,7 +1254,7 @@ function paintCast(){
 function castControl(a){
   var c=CAST;if(!c)return;
   if(a==='toggle'){var pa=c.state==='paused'?'play':'pause';c.state=pa==='pause'?'paused':'playing';paintCast();nat('castControl',{action:pa}).catch(function(e){toast((e&&e.message)||'La TV ne répond pas.')});return}
-  if(a==='back'||a==='fwd'){c.pos=Math.max(0,c.pos+(a==='fwd'?30000:-30000));if(c.dur)c.pos=Math.min(c.pos,c.dur-1000);paintCast();nat('castControl',{action:'seek',ms:Math.round(c.pos)}).catch(function(){});return}
+  if(a==='back'||a==='fwd'){c.userSeek=true;c.pos=Math.max(0,c.pos+(a==='fwd'?30000:-30000));if(c.dur)c.pos=Math.min(c.pos,c.dur-1000);paintCast();nat('castControl',{action:'seek',ms:Math.round(c.pos)}).catch(function(){});return}
   if(a==='subs'){c.subsOn=!c.subsOn;paintCast();nat('castControl',{action:c.subsOn?'subsOn':'subsOff'}).catch(function(){});toast(c.subsOn?'Sous-titres affichés.':'Sous-titres masqués.');return}
   if(a==='stop'){nat('castControl',{action:'stop'}).catch(function(){});finishCast(c,false);toast('Diffusion arrêtée.')}
 }
