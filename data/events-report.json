@@ -50,7 +50,7 @@
   },
   "Premier League": {
    "ok": true,
-   "n": 40,
+   "n": 31,
    "keys": [
     "id",
     "uid",
@@ -66,7 +66,7 @@
   },
   "LaLiga": {
    "ok": true,
-   "n": 33,
+   "n": 31,
    "keys": [
     "id",
     "uid",
@@ -124,6 +124,7 @@
     "season",
     "competitions",
     "status",
+    "venue",
     "links"
    ]
   },
@@ -139,7 +140,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 133,
+   "n": 129,
    "keys": [
     "id",
     "uid",
@@ -154,7 +155,7 @@
   },
   "NFL": {
    "ok": true,
-   "n": 45,
+   "n": 46,
    "keys": [
     "id",
     "uid",
@@ -171,7 +172,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 165,
+   "n": 153,
    "keys": [
     "id",
     "uid",
@@ -425,8 +426,8 @@
   ],
   "Premier League": [
    {
-    "name": "Ipswich Town at Coventry City",
-    "date": "2026-12-01T20:00Z",
+    "name": "Fulham at Tottenham Hotspur",
+    "date": "2026-12-03T20:00Z",
     "season": {
      "year": 2026,
      "type": 14308,
@@ -453,7 +454,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "4-0-8",
+       "summary": "5-3-4",
        "abbreviation": "Total"
       }
      ]
@@ -462,8 +463,8 @@
   ],
   "LaLiga": [
    {
-    "name": "Real Madrid at Real Sociedad",
-    "date": "2026-12-02T18:00Z",
+    "name": "Espanyol at Alavés",
+    "date": "2026-12-04T20:00Z",
     "season": {
      "year": 2026,
      "type": 14357,
@@ -490,7 +491,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "7-1-6",
+       "summary": "5-4-5",
        "abbreviation": "Total"
       }
      ]
@@ -574,7 +575,7 @@
   "Coupe de France": [
    {
     "name": "Angers at Bayonne",
-    "date": "2026-12-19T20:00Z",
+    "date": "2026-12-18T19:45Z",
     "season": {
      "year": 2026,
      "type": 14637,
@@ -603,8 +604,8 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "Indiana Pacers at Cleveland Cavaliers",
-    "date": "2026-12-02T00:00Z",
+    "name": "Washington Wizards at Miami Heat",
+    "date": "2026-12-04T00:30Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -637,17 +638,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "9-11"
+       "summary": "13-7"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "7-4"
+       "summary": "7-3"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "2-7"
+       "summary": "6-4"
       }
      ]
     }
@@ -710,8 +711,8 @@
   ],
   "NHL": [
    {
-    "name": "Calgary Flames at Detroit Red Wings",
-    "date": "2026-12-02T00:00Z",
+    "name": "Florida Panthers at Toronto Maple Leafs",
+    "date": "2026-12-04T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -747,19 +748,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "10-13-3"
+       "summary": "11-14-4"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "5-8-1"
+       "summary": "5-10-2"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "5-5-2"
+       "summary": "6-4-2"
       }
      ]
     }
