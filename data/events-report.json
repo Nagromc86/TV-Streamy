@@ -50,7 +50,7 @@
   },
   "Premier League": {
    "ok": true,
-   "n": 31,
+   "n": 30,
    "keys": [
     "id",
     "uid",
@@ -140,7 +140,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 129,
+   "n": 131,
    "keys": [
     "id",
     "uid",
@@ -155,7 +155,7 @@
   },
   "NFL": {
    "ok": true,
-   "n": 46,
+   "n": 48,
    "keys": [
     "id",
     "uid",
@@ -172,7 +172,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 153,
+   "n": 141,
    "keys": [
     "id",
     "uid",
@@ -410,8 +410,7 @@
       "alternateColor",
       "isActive",
       "logo",
-      "links",
-      "venue"
+      "links"
      ],
      "records": [
       {
@@ -426,8 +425,8 @@
   ],
   "Premier League": [
    {
-    "name": "Fulham at Tottenham Hotspur",
-    "date": "2026-12-03T20:00Z",
+    "name": "Liverpool at Chelsea",
+    "date": "2026-12-05T12:30Z",
     "season": {
      "year": 2026,
      "type": 14308,
@@ -454,7 +453,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "5-3-4",
+       "summary": "6-1-6",
        "abbreviation": "Total"
       }
      ]
@@ -521,8 +520,7 @@
       "alternateColor",
       "isActive",
       "logo",
-      "links",
-      "venue"
+      "links"
      ],
      "records": [
       {
@@ -604,14 +602,19 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "Washington Wizards at Miami Heat",
-    "date": "2026-12-04T00:30Z",
+    "name": "Philadelphia 76ers at Atlanta Hawks",
+    "date": "2026-12-05T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
      "slug": "regular-season"
     },
-    "notes": [],
+    "notes": [
+     {
+      "type": "event",
+      "headline": "NBA Cup - Quarterfinals"
+     }
+    ],
     "type": {
      "id": "1",
      "abbreviation": "STD"
@@ -638,17 +641,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "13-7"
+       "summary": "13-8"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "7-3"
+       "summary": "5-4"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "6-4"
+       "summary": "8-4"
       }
      ]
     }
@@ -656,8 +659,8 @@
   ],
   "NFL": [
    {
-    "name": "Kansas City Chiefs at Los Angeles Rams",
-    "date": "2026-12-04T01:15Z",
+    "name": "Detroit Lions at Atlanta Falcons",
+    "date": "2026-12-06T18:00Z",
     "season": {
      "year": 2026,
      "type": 2,
@@ -693,17 +696,17 @@
        "name": "overall",
        "abbreviation": "Any",
        "type": "total",
-       "summary": "7-4"
+       "summary": "3-8"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "3-3"
+       "summary": "1-5"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "4-1"
+       "summary": "2-3"
       }
      ]
     }
@@ -711,8 +714,8 @@
   ],
   "NHL": [
    {
-    "name": "Florida Panthers at Toronto Maple Leafs",
-    "date": "2026-12-04T00:00Z",
+    "name": "San Jose Sharks at New York Islanders",
+    "date": "2026-12-05T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -748,19 +751,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "11-14-4"
+       "summary": "14-9-5"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "5-10-2"
+       "summary": "6-6-2"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "6-4-2"
+       "summary": "8-3-3"
       }
      ]
     }
@@ -768,7 +771,7 @@
   ],
   "UFC": [
    {
-    "name": "UFC Fight Night: Adesanya vs Magomedov",
+    "name": "UFC Fight Night: Adesanya vs Kopylov",
     "date": "2026-12-05T15:00Z",
     "season": {
      "year": 2026,
