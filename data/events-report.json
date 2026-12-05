@@ -2,7 +2,7 @@
  "report": {
   "Ligue 1": {
    "ok": true,
-   "n": 18,
+   "n": 17,
    "keys": [
     "id",
     "uid",
@@ -50,7 +50,7 @@
   },
   "Premier League": {
    "ok": true,
-   "n": 30,
+   "n": 37,
    "keys": [
     "id",
     "uid",
@@ -66,7 +66,7 @@
   },
   "LaLiga": {
    "ok": true,
-   "n": 31,
+   "n": 30,
    "keys": [
     "id",
     "uid",
@@ -82,7 +82,7 @@
   },
   "Serie A": {
    "ok": true,
-   "n": 30,
+   "n": 29,
    "keys": [
     "id",
     "uid",
@@ -98,7 +98,7 @@
   },
   "Bundesliga": {
    "ok": true,
-   "n": 27,
+   "n": 26,
    "keys": [
     "id",
     "uid",
@@ -140,7 +140,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 131,
+   "n": 137,
    "keys": [
     "id",
     "uid",
@@ -172,7 +172,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 141,
+   "n": 148,
    "keys": [
     "id",
     "uid",
@@ -315,8 +315,8 @@
  "sample": {
   "Ligue 1": [
    {
-    "name": "Paris Saint-Germain at Toulouse",
-    "date": "2026-12-04T19:45Z",
+    "name": "AJ Auxerre at Lille",
+    "date": "2026-12-05T16:15Z",
     "season": {
      "year": 2026,
      "type": 14252,
@@ -343,7 +343,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "4-5-3",
+       "summary": "6-3-3",
        "abbreviation": "Total"
       }
      ]
@@ -462,8 +462,8 @@
   ],
   "LaLiga": [
    {
-    "name": "Espanyol at Alavés",
-    "date": "2026-12-04T20:00Z",
+    "name": "Deportivo at Racing Santander",
+    "date": "2026-12-05T13:00Z",
     "season": {
      "year": 2026,
      "type": 14357,
@@ -490,7 +490,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "5-4-5",
+       "summary": "6-2-6",
        "abbreviation": "Total"
       }
      ]
@@ -499,8 +499,8 @@
   ],
   "Serie A": [
    {
-    "name": "AS Roma at Bologna",
-    "date": "2026-12-04T19:45Z",
+    "name": "Como at Monza",
+    "date": "2026-12-05T14:00Z",
     "season": {
      "year": 2026,
      "type": 14240,
@@ -520,13 +520,14 @@
       "alternateColor",
       "isActive",
       "logo",
-      "links"
+      "links",
+      "venue"
      ],
      "records": [
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "5-4-4",
+       "summary": "3-1-9",
        "abbreviation": "Total"
       }
      ]
@@ -535,8 +536,8 @@
   ],
   "Bundesliga": [
    {
-    "name": "SC Paderborn 07 at Bayern Munich",
-    "date": "2026-12-04T19:30Z",
+    "name": "Hamburg SV at 1. FC Union Berlin",
+    "date": "2026-12-05T14:30Z",
     "season": {
      "year": 2026,
      "type": 14358,
@@ -563,7 +564,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "6-5-0",
+       "summary": "1-4-6",
        "abbreviation": "Total"
       }
      ]
@@ -602,8 +603,8 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "Philadelphia 76ers at Atlanta Hawks",
-    "date": "2026-12-05T00:00Z",
+    "name": "Boston Celtics at Detroit Pistons",
+    "date": "2026-12-06T00:30Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -641,17 +642,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "13-8"
+       "summary": "14-7"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "5-4"
+       "summary": "6-4"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "8-4"
+       "summary": "8-3"
       }
      ]
     }
@@ -714,8 +715,8 @@
   ],
   "NHL": [
    {
-    "name": "San Jose Sharks at New York Islanders",
-    "date": "2026-12-05T00:00Z",
+    "name": "Detroit Red Wings at Boston Bruins",
+    "date": "2026-12-05T18:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -751,19 +752,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "14-9-5"
+       "summary": "16-10-1"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "6-6-2"
+       "summary": "10-7-0"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "8-3-3"
+       "summary": "6-3-1"
       }
      ]
     }
@@ -828,6 +829,9 @@
     "type": {
      "id": "1",
      "abbreviation": "FP1"
+    },
+    "competitor0": {
+     "team": []
     }
    }
   ],
