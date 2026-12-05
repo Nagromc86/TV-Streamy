@@ -588,6 +588,28 @@ public class PlayerPlugin extends Plugin {
     /* ---------- send to a screen on the same Wi-Fi: Chromecast / Google TV and DLNA TVs ---------- */
 
     private DlnaHelper.Device dlnaActive;
+    /* « Navigateur web (ce Wi-Fi) »: the video is served to browsers on the home network */
+    private volatile boolean webActive;
+
+    /** Starts the phone's web page on the Wi-Fi and gives its address and access code. */
+    @PluginMethod
+    public void webcastInfo(PluginCall call) {
+        new Thread(() -> {
+            try {
+                String addr = WebCast.start(getContext());
+                if (addr == null) {
+                    call.reject("Le téléphone n'est pas connecté à un Wi-Fi.");
+                    return;
+                }
+                JSObject r = new JSObject();
+                r.put("url", addr);
+                r.put("code", WebCast.code);
+                call.resolve(r);
+            } catch (Exception e) {
+                call.reject("Impossible d'ouvrir la page sur le Wi-Fi : " + e.getMessage());
+            }
+        }).start();
+    }
 
     /** The phone keeps relaying / steering the TV with the app in the background: foreground service on / off. */
     private void castFg(boolean on, String title, String text) {
@@ -597,6 +619,10 @@ public class PlayerPlugin extends Plugin {
                 CastService.title = title;
                 CastService.text = text;
                 CastService.onStop = () -> {
+                    if (webActive) {
+                        WebCast.stopMedia();
+                        webActive = false;
+                    }
                     DlnaHelper.Device d = dlnaActive;
                     SubServer.stopRelay();
                     if (d != null) {
@@ -696,6 +722,27 @@ public class PlayerPlugin extends Plugin {
         }
         final String srtFinal = srtUrl;
         final String vttFinal = vttUrl;
+        if ("web".equals(id)) {
+            String alt = call.getString("fallbackUrl", "");
+            String ua = call.getString("userAgent", "");
+            new Thread(() -> {
+                try {
+                    if (WebCast.start(getContext()) == null) {
+                        call.reject("Le téléphone n'est pas connecté à un Wi-Fi.");
+                        return;
+                    }
+                    dlnaActive = null;
+                    WebCast.play(url, alt, mime, live, title, subtitle, image, ua, startMs);
+                    webActive = true;
+                    castFg(true, title, "Diffusion dans le navigateur · " + WebCast.address());
+                    call.resolve();
+                } catch (Exception e) {
+                    call.reject("Diffusion impossible : " + e.getMessage());
+                }
+            }).start();
+            return;
+        }
+        webActive = false;
         if (id.startsWith("dlna:")) {
             DlnaHelper.Device dev = DlnaHelper.devices.get(id);
             if (dev == null) {
@@ -735,6 +782,18 @@ public class PlayerPlugin extends Plugin {
 
     @PluginMethod
     public void castStatus(PluginCall call) {
+        if (webActive) {
+            Object[] st = WebCast.status();
+            JSObject ret = new JSObject();
+            ret.put("state", st[0]);
+            ret.put("positionMs", st[1]);
+            ret.put("durationMs", st[2]);
+            ret.put("viewers", st[3]);
+            ret.put("url", WebCast.address());
+            ret.put("code", WebCast.code);
+            call.resolve(ret);
+            return;
+        }
         DlnaHelper.Device dev = dlnaActive;
         if (dev != null) {
             new Thread(() -> {
@@ -774,10 +833,25 @@ public class PlayerPlugin extends Plugin {
             // the video ended or could not start: nothing to keep alive in the background any more
             castFg(false, null, null);
             SubServer.stopRelay();
+            if (webActive) {
+                WebCast.stopMedia();
+                webActive = false;
+            }
             call.resolve();
             return;
         }
         long ms = call.getData().optLong("ms", 0L);
+        if (webActive) {
+            if ("stop".equals(action) || "disconnect".equals(action)) {
+                castFg(false, null, null);
+                WebCast.stopMedia();
+                webActive = false;
+            } else {
+                WebCast.control(action, ms);
+            }
+            call.resolve();
+            return;
+        }
         DlnaHelper.Device dev = dlnaActive;
         if (dev != null) {
             new Thread(() -> {

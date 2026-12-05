@@ -540,6 +540,10 @@ html.avplaying #app,html.avplaying #nav,html.avplaying #castbar{visibility:hidde
 .sethead svg{width:22px;height:22px;flex:none;transition:transform .2s;color:var(--muted)}.sethead[aria-expanded="true"] svg{transform:rotate(180deg)}
 .setbody{display:flex;flex-direction:column;gap:12px;padding:0 14px 16px}
 .setbody .updrow,.setbody .accrow{background:var(--surface)}
+.webcast{background:var(--surface);border-radius:10px;padding:12px;margin:-2px 0 4px}
+.wc-url{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border-radius:8px;padding:8px 8px 8px 12px}
+.wc-url b{font-size:1.15rem;letter-spacing:.01em;overflow-wrap:anywhere}
+.wc-code{font-size:1.3rem;letter-spacing:.18em;color:var(--accent2)}
 .qrbox{display:flex;align-items:center;gap:14px;background:var(--surface);border-radius:10px;padding:10px}
 .qrbox svg{width:132px;height:132px;flex:none;background:#fff;border-radius:6px}
 .qrbox span{color:var(--muted);font-size:.85rem}
@@ -689,6 +693,8 @@ var TIZEN=typeof window.tizen!=='undefined'||/Tizen/i.test(navigator.userAgent);
 var UIMODE=(function(){try{return localStorage.getItem('tvs:ui')||'auto'}catch(e){return 'auto'}})();
 var TV=TIZEN||/[?&]tv\b/.test(location.search)||UIMODE==='tv';
 var IC={
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>',
+  globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>',
   cast:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><path d="M3 12a8 8 0 0 1 8 8M3 16a4 4 0 0 1 4 4"/><path d="M3 20h.01"/></svg>',
   pause:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
   stop:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
@@ -1186,7 +1192,7 @@ function castStart(o){
     var c={o:o,dev:dev,state:'buffering',pos:o.startMs||0,dur:0,res:res,seen:false,t0:Date.now(),subs:hasSubs,subsOn:subsOn};CAST=c;paintCast();
     /* Chromecast: Matroska files usually play when announced as MP4 (same video inside) */
     var mm=mimeOf(url);if(dev.type==='cast'&&/matroska|msvideo/.test(mm))mm='video/mp4';
-    c.args={id:dev.id,url:url,title:o.title,subtitle:o.subtitle||'',image:o.image||'',mime:mm,startMs:o.startMs||0,live:!!o.live,subtitles:hasSubs?o.subtitles:[],subsOn:subsOn,subOffset:o.subOffset||0};
+    c.args={id:dev.id,url:url,fallbackUrl:o.live?[o.url,o.fallbackUrl].filter(function(u){return u&&u!==url})[0]||'':'',title:o.title,subtitle:o.subtitle||'',image:o.image||'',mime:mm,startMs:o.startMs||0,live:!!o.live,subtitles:hasSubs?o.subtitles:[],subsOn:subsOn,subOffset:o.subOffset||0};
     nat('castPlay',c.args).then(function(){castPoll()},function(e){
       if(CAST===c){CAST=null;paintCast()}toast((e&&e.message)||'Diffusion impossible.');res({});
     });
@@ -1226,7 +1232,7 @@ function castPoll(){
       /* the position is kept every 15 s: if the phone closes the app during the cast, playback resumes at the right place */
       if(!c.o.live&&c.o.progKey&&(c.resumed||!want||!c.real)&&now-(c.lastSave||0)>15000){c.lastSave=now;castSaveProg(c,false)}
     }else c.lastPoll=0;
-    if(st!=='unreachable')c.state=st;if(r.relayHits!=null)c.hits=Math.max(c.hits||0,r.relayHits);if(r.relayErr)c.rerr=r.relayErr;
+    if(st!=='unreachable')c.state=st;if(r.viewers!=null)c.viewers=r.viewers;if(r.url)c.wurl=r.url;if(r.relayHits!=null)c.hits=Math.max(c.hits||0,r.relayHits);if(r.relayErr)c.rerr=r.relayErr;
     if(st==='finished'){finishCast(c,true);return}
     /* DLNA: the video goes through the phone first; if the TV does not start it, it gets the provider's address directly */
     /* not started: try again differently — without the subtitles (some TVs refuse them), then (DLNA) with the provider's address */
@@ -1243,7 +1249,7 @@ function paintCast(){
   if(!c){el.hidden=true;el.innerHTML='';return}
   el.hidden=false;
   var live=c.o.live,pc=c.dur?Math.min(100,c.pos/c.dur*100):0;
-  el.innerHTML='<div class="cb-top"><span class="cb-ic">'+IC.cast+'</span><span class="cb-t"><b>'+esc(c.o.title)+'</b><small>'+esc((c.state==='buffering'?'Chargement sur ':c.state==='paused'?'En pause sur ':'Sur ')+c.dev.name)+(live?' · direct':c.seen?' · '+clock(c.pos)+(c.dur?' / '+clock(c.dur):''):'')+(c.subs&&c.dev.type==='dlna'&&c.subsOn?' · ST FR envoyés':'')+'</small></span></div>'+
+  el.innerHTML='<div class="cb-top"><span class="cb-ic">'+IC.cast+'</span><span class="cb-t"><b>'+esc(c.o.title)+'</b><small>'+esc(c.dev.type==='web'?(c.viewers?(c.state==='paused'?'En pause · ':'')+c.viewers+' navigateur'+(c.viewers>1?'s':'')+' · '+(c.wurl||''):'En attente d\'un navigateur · '+(c.wurl||'')):(c.state==='buffering'?'Chargement sur ':c.state==='paused'?'En pause sur ':'Sur ')+c.dev.name)+(live?' · direct':c.seen?' · '+clock(c.pos)+(c.dur?' / '+clock(c.dur):''):'')+(c.subs&&c.dev.type==='dlna'&&c.subsOn?' · ST FR envoyés':'')+'</small></span></div>'+
     (live?'':'<span class="cb-bar"><i style="width:'+pc.toFixed(1)+'%"></i></span>')+
     '<div class="cb-acts">'+(live?'':'<button type="button" data-cc="back" aria-label="Reculer de 30 secondes">−30 s</button>')+
     '<button type="button" data-cc="toggle" aria-label="'+(c.state==='paused'?'Reprendre':'Pause')+'">'+(c.state==='paused'?IC.play:IC.pause)+'</button>'+
@@ -1266,16 +1272,29 @@ function scanCast(){
   nat('castScan').then(function(r){if(tok===scanTok)S.castDevs=r.devices||[]},function(e){if(tok===scanTok){S.castDevs=S.castDevs||[];S.castErr=(e&&e.message)||'recherche impossible'}}).then(end);
 }
 function stopScan(){scanTok++;S.castScanning=false;nat('castStopScan').catch(function(){});if(sheet&&sheet.kind==='cast')renderSheet()}
+/* « Navigateur web (ce Wi-Fi) »: the address to type in any browser on the home network, its code and a QR code */
+function webcastBox(){
+  var w=S.webcast,link=w.url+'/?k='+w.code;
+  return '<div class="webcast"><p style="margin:0 0 8px">Sur l\'autre appareil, tape cette adresse dans le navigateur :</p>'+
+    '<div class="wc-url"><b>'+esc(w.url)+'</b><button type="button" class="iconbtn" data-copytxt="'+esc(w.url)+'" aria-label="Copier l\'adresse">'+IC.copy+'</button></div>'+
+    '<p style="margin:10px 0 6px">puis le code d\'accès : <b class="wc-code">'+esc(w.code)+'</b></p>'+
+    '<div class="qrbox">'+qrSvg(link)+'<span>Ou scanne ce QR code avec l\'appareil photo : il ouvre la page avec le code déjà rempli. Ensuite, lance une chaîne, un film ou un épisode sur ce téléphone.</span></div>'+
+    '<p class="hint" style="margin:8px 0 0">Plusieurs appareils peuvent regarder en même temps. Le téléphone doit rester sur le même Wi-Fi, avec TV Streamy ouverte ou en arrière-plan.</p></div>';
+}
 function castSheetHtml(){
   var h='<div class="grab"></div><div class="in gut"><h2>Diffuser sur un écran</h2><p class="hint" style="margin:0">Le téléphone et l\'écran doivent être sur le même Wi-Fi. Une fois l\'écran choisi, les vidéos que tu lances y sont envoyées et le téléphone sert de télécommande.</p>';
-  var L=S.castDevs||[];
+  var L=S.castDevs||[],won=S.castDev&&S.castDev.type==='web';
+  if(NATIVE&&!TIZEN){
+    h+='<button type="button" class="castdev" data-castdev="web" aria-pressed="'+!!won+'"><span class="di">'+IC.globe+'</span><span><b>Navigateur web (ce Wi-Fi)</b><small>Sur un ordinateur, une tablette ou un autre téléphone : ouvre une adresse dans le navigateur</small></span>'+(won?'<span style="color:var(--accent2)">'+IC.check+'</span>':'<span></span>')+'</button>';
+    if(won&&S.webcast)h+=webcastBox();
+  }
   L.forEach(function(d){
     var on=S.castDev&&S.castDev.id===d.id;
     h+='<button type="button" class="castdev" data-castdev="'+esc(d.id)+'" aria-pressed="'+!!on+'"><span class="di">'+(d.type==='cast'?IC.cast:IC.tv)+'</span><span><b>'+esc(d.name)+'</b><small>'+(d.type==='cast'?'Chromecast / Google TV':'TV compatible DLNA')+(d.model?' · '+esc(d.model):'')+'</small></span>'+(on?'<span style="color:var(--accent2)">'+IC.check+'</span>':'<span></span>')+'</button>';
   });
   if(S.castScanning)h+='<div class="loading" style="padding:18px 0"><div class="spin"></div><p style="margin:0">Recherche des écrans sur ton Wi-Fi…<br><span class="hint">Quelques secondes</span></p></div>';
   else if(S.castErr)h+='<p class="err">Recherche impossible : '+esc(S.castErr)+'</p>';
-  else if(!L.length)h+='<div class="empty"><p>Aucun écran trouvé. Vérifie que la TV est allumée et sur le même Wi-Fi que le téléphone. Sur une Samsung, la fonction s\'appelle souvent « Partage de contenu » ou « DLNA » dans les réglages Connexion de la TV.</p></div>';
+  else if(!L.length)h+='<div class="empty"><p>Aucune TV trouvée. Vérifie que la TV est allumée et sur le même Wi-Fi que le téléphone. Sur une Samsung, la fonction s\'appelle souvent « Partage de contenu » ou « DLNA » dans les réglages Connexion de la TV.</p></div>';
   h+='<div class="acts">'+(S.castScanning?'<button type="button" class="btn ghost" data-castcancel>'+IC.x+'Arrêter la recherche</button>':'<button type="button" class="btn ghost" data-castscan>'+IC.refresh+'Rechercher à nouveau</button>')+(S.castDev?'<button type="button" class="btn danger" data-castoff>Ne plus diffuser</button>':'')+'</div>';
   h+='<h3 style="margin:8px 0 0;font-size:1rem">Autre solution</h3><button type="button" class="castdev" data-mirror><span class="di">'+IC.phone+'</span><span><b>Dupliquer l\'écran du téléphone</b><small>Smart View sur Samsung, « Caster l\'écran » ailleurs : tout l\'écran s\'affiche sur la TV, quelle que soit l\'appli.</small></span><span></span></button>';
   if(S.mirrorHelp)h+='<div class="offline" style="line-height:1.5"><b>Pour dupliquer l\'écran :</b><br>1. Fais glisser deux fois du haut de l\'écran vers le bas pour ouvrir les réglages rapides.<br>2. Touche <b>Smart View</b> (Samsung), <b>Caster</b>, <b>Diffuser l\'écran</b> ou <b>Partage d\'écran</b> selon le téléphone. Si tu ne le vois pas, touche le crayon pour l\'ajouter.<br>3. Choisis ta TV. Reviens ensuite dans TV Streamy et lance la vidéo en plein écran.</div>';
@@ -2139,6 +2158,12 @@ function miniZap(x){
   [].forEach.call(document.querySelectorAll('.grow'),function(e){e.classList.toggle('on',e.getAttribute('data-grow')===String(x.stream_id))});
   var r=miniRectNow();if(r){MINI.on=false;miniStart(r)}
   if(!TV&&window.scrollY>0&&$('#minivid')&&$('#minivid').getBoundingClientRect().top<0)window.scrollTo(0,0);
+}
+/* a channel was playing in the preview when the screen was chosen: it goes straight to that screen */
+function castCurrent(){
+  if(!MINI.on||!MINI.playing)return false;
+  var x=byId('live',MINI.playing);miniStop();if(!x)return false;
+  toast('« '+cleanName(x.name)+' » envoyée sur '+(S.castDev.type==='web'?'le navigateur':'« '+S.castDev.name+' »')+'.');playLive(x);return true;
 }
 function miniStop(){if(!MINI.on)return;MINI.on=false;MINI.playing=null;MINI.rect='';nat('miniStop').catch(function(){})}
 var miniRaf=0;window.addEventListener('scroll',function(){if(!MINI.on)return;cancelAnimationFrame(miniRaf);miniRaf=requestAnimationFrame(miniSync)},{passive:true});
@@ -3592,7 +3617,7 @@ function submitAccount(form){
 
 /* ---------- events ---------- */
 document.addEventListener('click',function(e){
-  var t=e.target.closest('[data-contrm],[data-tvq],[data-mvfull],[data-uimode],#mvbox,[data-mvmute],[data-exitapp],[data-kb],[data-tvsort],[data-stor],[data-seasonno],[data-chguide],[data-gday],[data-gridday],[data-lview],[data-gprog],[data-replay],[data-dlqual],[data-dlmovie],[data-dlep],[data-dlask],[data-dlrm],[data-dlplay],[data-tab],[data-open],[data-play],[data-fav],[data-lcat],[data-vcat],[data-scat],[data-more],[data-accounts],[data-addacc],[data-editacc],[data-useacc],[data-delacc],[data-refresh],[data-retry],[data-groups],[data-gall],[data-checkupd],[data-getapk],[data-tuto],[data-ext],[data-share],[data-copylink],[data-setsec],[data-xopen],[data-xplay],[data-xload],[data-profuse],[data-profedit],[data-profnew],[data-profmanage],[data-profcancel],[data-profswitch],[data-pfcolor],[data-profdel],[data-syncsetup],[data-syncmode],[data-syncnow],[data-syncout],[data-syncreset],[data-fcat],[data-dlgroup],[data-dlseries],[data-dlpause],[data-dlresume],[data-dlseason],[data-gopen],[data-bdot],[data-cast],[data-castdev],[data-castcancel],[data-castoff],[data-castscan],[data-mirror],[data-cc],[data-close],[data-playmovie],[data-playep],[data-season]');
+  var t=e.target.closest('[data-contrm],[data-tvq],[data-mvfull],[data-uimode],#mvbox,[data-mvmute],[data-exitapp],[data-kb],[data-tvsort],[data-stor],[data-seasonno],[data-chguide],[data-gday],[data-gridday],[data-lview],[data-gprog],[data-replay],[data-dlqual],[data-dlmovie],[data-dlep],[data-dlask],[data-dlrm],[data-dlplay],[data-tab],[data-open],[data-play],[data-fav],[data-lcat],[data-vcat],[data-scat],[data-more],[data-accounts],[data-addacc],[data-editacc],[data-useacc],[data-delacc],[data-refresh],[data-retry],[data-groups],[data-gall],[data-checkupd],[data-getapk],[data-tuto],[data-ext],[data-share],[data-copylink],[data-setsec],[data-xopen],[data-xplay],[data-xload],[data-profuse],[data-profedit],[data-profnew],[data-profmanage],[data-profcancel],[data-profswitch],[data-pfcolor],[data-profdel],[data-syncsetup],[data-syncmode],[data-syncnow],[data-syncout],[data-syncreset],[data-fcat],[data-dlgroup],[data-dlseries],[data-dlpause],[data-dlresume],[data-dlseason],[data-gopen],[data-bdot],[data-cast],[data-castdev],[data-copytxt],[data-castcancel],[data-castoff],[data-castscan],[data-mirror],[data-cc],[data-close],[data-playmovie],[data-playep],[data-season]');
   if(!t){if(e.target.id==='sheet')closeSheet();return}
   var d=t.dataset;
   if(d.contrm){var cr=USER.prog[d.contrm];if(cr){USER.prog[d.contrm]=Object.assign({},cr,{hidden:true,at:Date.now()});saveUser();updateWidget()}closeSheet();toast('Retiré de « Reprendre la lecture ».');render();return}
@@ -3683,7 +3708,9 @@ document.addEventListener('click',function(e){
   if(t.hasAttribute('data-getapk')){openExternal(APK_URL);toast('Téléchargement de la mise à jour…');return}
   if(t.hasAttribute('data-cast')){openSheet({kind:'cast'});scanCast();return}
   if(t.hasAttribute('data-castscan')){scanCast();return}
-  if(d.castdev){var cd=(S.castDevs||[]).filter(function(x){return x.id===d.castdev})[0];if(cd){S.castDev=cd;closeSheet();paintTop();toast('Les vidéos seront envoyées sur « '+cd.name+' ». Lance une vidéo.')}return}
+  if(d.castdev==='web'){nat('webcastInfo').then(function(r){S.webcast=r;S.castDev={id:'web',type:'web',name:'Navigateur web'};paintTop();if(sheet&&sheet.kind==='cast')renderSheet();castCurrent()},function(e){toast((e&&e.message)||'Impossible d\'ouvrir la page sur le Wi-Fi.')});return}
+  if(d.castdev){var cd=(S.castDevs||[]).filter(function(x){return x.id===d.castdev})[0];if(cd){S.castDev=cd;closeSheet();paintTop();if(!castCurrent())toast('Les vidéos seront envoyées sur « '+cd.name+' ». Lance une vidéo.')}return}
+  if(d.copytxt){copyText(d.copytxt);return}
   if(t.hasAttribute('data-castoff')){S.castDev=null;if(CAST){nat('castControl',{action:'disconnect'}).catch(function(){});finishCast(CAST,false)}closeSheet();paintTop();toast('Les vidéos sont de nouveau lues sur le téléphone.');return}
   if(t.hasAttribute('data-castcancel')){stopScan();return}
   if(t.hasAttribute('data-mirror')){nat('castMirror').then(function(r){if(!r||!r.opened){S.mirrorHelp=true;renderSheet()}},function(){S.mirrorHelp=true;renderSheet()});return}

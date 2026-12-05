@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101014">
+<title>TV Streamy · sur ce Wi-Fi</title>
+<style>
+:root{--bg:#101014;--surface:#1B1B22;--line:#2D2D38;--text:#F5F5F7;--muted:#A4A4B0;--red:#E50914;--cream:#FFF1D6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:flex;flex-direction:column;min-height:100%}
+header{display:flex;align-items:center;gap:12px;padding:14px max(18px,env(safe-area-inset-left)) 10px}
+.logo{width:34px;height:34px;border-radius:9px;background:var(--cream);display:grid;place-items:center;flex:none}
+.logo svg{width:24px;height:24px}
+header b{font-size:1.15rem;letter-spacing:-.01em}
+#viewers{color:var(--muted);font-size:.9rem;margin-left:auto;text-align:right}
+main{flex:1;display:flex;flex-direction:column;padding:0 max(18px,env(safe-area-inset-left)) 18px;gap:14px;min-height:0}
+.stage{position:relative;flex:1;min-height:240px;background:#000;border-radius:16px;overflow:hidden;display:grid;place-items:center}
+video{width:100%;height:100%;max-height:calc(100vh - 170px);background:#000;display:block}
+.cover{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:radial-gradient(circle at 50% 35%,#24242e,#101014 70%)}
+.cover h1{margin:0;font-size:clamp(1.3rem,3vw,1.9rem);letter-spacing:-.01em}
+.cover p{margin:0;color:var(--muted);max-width:34em}
+.code{display:flex;gap:10px}
+.code input{width:64px;height:72px;text-align:center;font-size:2rem;font-weight:700;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--text)}
+.code input:focus{outline:none;border-color:var(--red)}
+.err{color:#FF6B6B;min-height:1.4em}
+.meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.meta img{width:54px;height:54px;object-fit:cover;border-radius:10px;background:var(--surface)}
+.meta .t{flex:1;min-width:0}
+.meta .t b{display:block;font-size:1.1rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta .t small{color:var(--muted)}
+.live{display:inline-flex;align-items:center;gap:6px;color:#FF3D47;font-weight:700;font-size:.78rem;letter-spacing:.08em}
+.live i{width:8px;height:8px;border-radius:50%;background:#FF3D47;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.3}}
+button{font:inherit;border:0;border-radius:999px;padding:11px 18px;font-weight:700;cursor:pointer;background:var(--surface);color:var(--text)}
+button.red{background:var(--red);color:#fff}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.unmute{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;box-shadow:0 8px 24px rgba(0,0,0,.5)}
+.spin{display:none!important;position:absolute;width:44px;height:44px;border-radius:50%;border:4px solid rgba(255,255,255,.2);border-top-color:#fff;animation:sp 1s linear infinite;pointer-events:none}
+@keyframes sp{to{transform:rotate(360deg)}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3l4 4 4-4" stroke="#E50914" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="3" y="7" width="18" height="13" rx="3.5" fill="#E50914"/><path d="M8 13.2a5.6 5.6 0 0 1 8 0M9.8 15.2a3 3 0 0 1 4.4 0" stroke="#FFF1D6" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1" fill="#FFF1D6"/></svg></span>
+  <b>TV Streamy</b>
+  <span id="viewers">Sur ce Wi-Fi</span>
+</header>
+<main>
+  <div class="stage" id="stage">
+    <video id="v" playsinline controls hidden></video>
+    <div class="spin" id="spin" hidden></div>
+    <button class="red unmute" id="unmute" hidden>🔊 Activer le son</button>
+    <div class="cover" id="ask" hidden>
+      <h1>Code d'accès</h1>
+      <p>Saisis le code à 4 chiffres affiché dans l'appli TV Streamy, sur le téléphone.</p>
+      <form id="codeform" class="code" autocomplete="off">
+        <input inputmode="numeric" maxlength="1" aria-label="Chiffre 1"><input inputmode="numeric" maxlength="1" aria-label="Chiffre 2"><input inputmode="numeric" maxlength="1" aria-label="Chiffre 3"><input inputmode="numeric" maxlength="1" aria-label="Chiffre 4">
+      </form>
+      <div class="err" id="err"></div>
+    </div>
+    <div class="cover" id="wait" hidden>
+      <h1>Prêt à diffuser</h1>
+      <p>Sur le téléphone, ouvre le bouton de diffusion, choisis « Navigateur web (ce Wi-Fi) », puis lance une chaîne, un film ou un épisode. Il s'affichera ici tout seul.</p>
+    </div>
+    <div class="cover" id="fail" hidden>
+      <h1>Ce navigateur ne peut pas lire cette vidéo</h1>
+      <p id="failmsg">Essaie avec Chrome, Edge ou Firefox sur un ordinateur, ou une autre vidéo.</p>
+    </div>
+  </div>
+  <div class="meta" id="meta" hidden>
+    <img id="img" alt="" hidden>
+    <div class="t"><b id="title"></b><small id="sub"></small></div>
+    <button id="full">⛶ Plein écran</button>
+  </div>
+</main>
+<script src="/p/mpegts.js"></script>
+<script src="/p/hls.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var v=$('v'),K='',G=-1,cur=null,player=null,lastSeek=null,lastPaused=null,retryT=0;
+var ID=(function(){try{var x=localStorage.getItem('tvs_wid');if(!x){x=Math.random().toString(36).slice(2,10);localStorage.setItem('tvs_wid',x)}return x}catch(e){return Math.random().toString(36).slice(2,10)}})();
+try{K=new URLSearchParams(location.search).get('k')||localStorage.getItem('tvs_k')||''}catch(e){}
+function show(id){['ask','wait','fail'].forEach(function(x){$(x).hidden=x!==id})}
+function q(p){return p+(p.indexOf('?')<0?'?':'&')+'k='+encodeURIComponent(K)}
+
+/* code d'accès */
+var boxes=[].slice.call(document.querySelectorAll('#codeform input'));
+boxes.forEach(function(b,i){
+  b.addEventListener('input',function(){b.value=b.value.replace(/\D/g,'').slice(-1);if(b.value&&boxes[i+1])boxes[i+1].focus();var c=boxes.map(function(x){return x.value}).join('');if(c.length===4){K=c;$('err').textContent='';poll(true)}});
+  b.addEventListener('keydown',function(e){if(e.key==='Backspace'&&!b.value&&boxes[i-1])boxes[i-1].focus()});
+});
+function askCode(wrong){teardown();show('ask');$('meta').hidden=true;if(wrong)$('err').textContent='Code incorrect, vérifie-le dans l\'appli.';boxes.forEach(function(b){b.value=''});setTimeout(function(){boxes[0].focus()},50)}
+
+/* lecture */
+function teardown(){
+  clearTimeout(retryT);
+  if(player){try{player.destroy()}catch(e){}player=null}
+  try{v.pause()}catch(e){}v.removeAttribute('src');try{v.load()}catch(e){}
+  v.hidden=true;$('spin').hidden=true;$('unmute').hidden=true;
+}
+function start(s){
+  teardown();cur=s;lastSeek=s.seekSeq;lastPaused=null;
+  if(!s.kind){show('wait');$('meta').hidden=true;return}
+  show(null);v.hidden=false;$('spin').hidden=false;
+  $('title').textContent=s.title||'';$('sub').innerHTML='';
+  if(s.kind!=='file'){var l=document.createElement('span');l.className='live';l.innerHTML='<i></i>EN DIRECT';$('sub').appendChild(l);if(s.sub)$('sub').appendChild(document.createTextNode(' · '+s.sub))}else $('sub').textContent=s.sub||'';
+  $('img').hidden=!s.image;if(s.image)$('img').src=s.image;$('meta').hidden=false;
+  document.title=(s.title||'TV Streamy')+' · TV Streamy';
+  var g='&g='+s.gen;
+  if(s.kind==='ts'){
+    var mp=window.mpegts,ok=mp&&mp.getFeatureList&&mp.getFeatureList().mseLivePlayback;
+    if(ok){
+      player=mp.createPlayer({type:'mpegts',isLive:true,url:location.origin+q('/live.ts')+g},{enableWorker:false,liveBufferLatencyChasing:true,liveBufferLatencyMaxLatency:6,liveBufferLatencyMinRemain:1.5,lazyLoad:false,enableStashBuffer:true,stashInitialSize:384*1024});
+      player.attachMediaElement(v);player.load();
+      player.on(mp.Events.ERROR,function(){retry(s)});
+      go();
+    }else if(s.alt)hls(q('/hls.m3u8')+g);
+    else fail('Ce navigateur ne lit pas les chaînes dans ce format. Essaie Chrome, Edge ou Firefox, sur un ordinateur ou un téléphone Android.');
+  }else if(s.kind==='hls')hls(q('/hls.m3u8')+g);
+  else{
+    v.src=q('/file')+g;
+    v.addEventListener('loadedmetadata',function once(){v.removeEventListener('loadedmetadata',once);if(s.startMs>5000)try{v.currentTime=s.startMs/1000}catch(e){}},{once:true});
+    go();
+  }
+}
+function hls(src){
+  if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=src;go();return}
+  if(window.Hls&&Hls.isSupported()){player=new Hls({lowLatencyMode:false,backBufferLength:30});player.loadSource(src);player.attachMedia(v);
+    player.on(Hls.Events.ERROR,function(ev,d){if(d&&d.fatal)retry(cur)});go();return}
+  fail('Ce navigateur ne lit pas les chaînes dans ce format.');
+}
+function retry(s){clearTimeout(retryT);$('spin').hidden=false;retryT=setTimeout(function(){if(cur===s)start(s)},2500)}
+function fail(m){teardown();$('failmsg').textContent=m;show('fail')}
+function go(){
+  var p=v.play();
+  if(p&&p.catch)p.catch(function(){v.muted=true;$('unmute').hidden=false;v.play().catch(function(){})});
+}
+$('unmute').onclick=function(){v.muted=false;v.play().catch(function(){});$('unmute').hidden=true};
+$('full').onclick=function(){var el=$('stage');(el.requestFullscreen||el.webkitRequestFullscreen||function(){if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()}).call(el)};
+v.addEventListener('playing',function(){$('spin').hidden=true});
+v.addEventListener('waiting',function(){$('spin').hidden=false});
+v.addEventListener('error',function(){if(cur&&cur.kind==='file')fail('Ce navigateur ne sait pas lire ce fichier (format ou codec vidéo). Essaie Chrome ou Edge sur un ordinateur.');else if(cur)retry(cur)});
+
+/* état envoyé par le téléphone (chaîne, pause, avance) et compte rendu de lecture */
+var polling=false;
+function poll(fromCode){
+  if(polling)return;polling=true;
+  fetch(q('/state'),{cache:'no-store'}).then(function(r){
+    if(r.status===403){K='';try{localStorage.removeItem('tvs_k')}catch(e){}askCode(fromCode);throw 0}
+    return r.json();
+  }).then(function(s){
+    try{localStorage.setItem('tvs_k',K)}catch(e){}
+    if(s.gen!==G){G=s.gen;start(s);return}
+    if(!s.kind||!cur)return;
+    if(s.paused!==lastPaused){lastPaused=s.paused;if(s.paused)v.pause();else if(v.paused)go()}
+    if(s.seekSeq!==lastSeek){lastSeek=s.seekSeq;if(cur.kind==='file')try{v.currentTime=s.seekMs/1000}catch(e){}}
+  }).catch(function(){}).then(function(){polling=false});
+}
+setInterval(poll,1500);
+setInterval(function(){
+  if(!K||!cur||!cur.kind||G<0)return;
+  var st=v.ended?'ended':v.paused?'paused':(v.readyState>2?'playing':'buffering');
+  var dur=isFinite(v.duration)?Math.round(v.duration*1000):0;
+  fetch(q('/report')+'&g='+G+'&id='+ID+'&st='+st+'&pos='+(cur.kind==='file'?Math.round(v.currentTime*1000):0)+'&dur='+(cur.kind==='file'?dur:0),{cache:'no-store'}).catch(function(){});
+},2000);
+if(K)poll();else askCode(false);
+})();
+</script>
+</body>
+</html>
