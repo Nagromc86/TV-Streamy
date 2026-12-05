@@ -32,7 +32,7 @@ import java.util.concurrent.TimeUnit;
  * - live channels in MPEG-TS: ONE connection to the provider, shared by every browser watching;
  * - live channels in HLS: playlists and segments relayed by the phone;
  * - films and episodes: the file relayed with seeking (Range), each browser on its own.
- * A 4-digit code, shown in the app, is asked by the page before anything plays.
+ * A 4-digit code, shown in the app, is asked by the page before anything plays (the QR code fills it in).
  */
 final class WebCast {
 
