@@ -1,0 +1,127 @@
+{
+ "week": "2026-11-29",
+ "films": [
+  {
+   "rank": 1,
+   "title": "Guarding Stars",
+   "season": "N/A",
+   "weeks": 2
+  },
+  {
+   "rank": 2,
+   "title": "The Hunchback, Soul of Paris",
+   "season": "N/A",
+   "weeks": 1
+  },
+  {
+   "rank": 3,
+   "title": "The Orphans",
+   "season": "N/A",
+   "weeks": 2
+  },
+  {
+   "rank": 4,
+   "title": "Steps",
+   "season": "N/A",
+   "weeks": 2
+  },
+  {
+   "rank": 5,
+   "title": "The Mosquito Bowl",
+   "season": "N/A",
+   "weeks": 1
+  },
+  {
+   "rank": 6,
+   "title": "Dr. Seuss' The Grinch",
+   "season": "N/A",
+   "weeks": 22
+  },
+  {
+   "rank": 7,
+   "title": "The Good Lawyer",
+   "season": "N/A",
+   "weeks": 3
+  },
+  {
+   "rank": 8,
+   "title": "Mama Weed",
+   "season": "N/A",
+   "weeks": 1
+  },
+  {
+   "rank": 9,
+   "title": "Death of a Unicorn",
+   "season": "N/A",
+   "weeks": 1
+  },
+  {
+   "rank": 10,
+   "title": "Badh",
+   "season": "N/A",
+   "weeks": 3
+  }
+ ],
+ "tv": [
+  {
+   "rank": 1,
+   "title": "From",
+   "season": "From: Season 1",
+   "weeks": 1
+  },
+  {
+   "rank": 2,
+   "title": "The Countess of Monte Cristo",
+   "season": "The Countess of Monte Cristo: Limited Series",
+   "weeks": 2
+  },
+  {
+   "rank": 3,
+   "title": "The Trials of Karen Read",
+   "season": "The Trials of Karen Read: Season 1",
+   "weeks": 1
+  },
+  {
+   "rank": 4,
+   "title": "The Body",
+   "season": "The Body: Season 1",
+   "weeks": 3
+  },
+  {
+   "rank": 5,
+   "title": "The Law of Beasts",
+   "season": "The Law of Beasts: Season 1",
+   "weeks": 2
+  },
+  {
+   "rank": 6,
+   "title": "From",
+   "season": "From: Season 2",
+   "weeks": 1
+  },
+  {
+   "rank": 7,
+   "title": "Salish's 12 Games of Christmas",
+   "season": "Salish's 12 Games of Christmas: Season 1",
+   "weeks": 1
+  },
+  {
+   "rank": 8,
+   "title": "The Empress",
+   "season": "The Empress: Season 3",
+   "weeks": 3
+  },
+  {
+   "rank": 9,
+   "title": "Lupin",
+   "season": "Lupin: Part 4",
+   "weeks": 6
+  },
+  {
+   "rank": 10,
+   "title": "Black Doves",
+   "season": "Black Doves: Season 2",
+   "weeks": 4
+  }
+ ]
+}
