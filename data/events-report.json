@@ -2,7 +2,7 @@
  "report": {
   "Ligue 1": {
    "ok": true,
-   "n": 17,
+   "n": 12,
    "keys": [
     "id",
     "uid",
@@ -50,7 +50,7 @@
   },
   "Premier League": {
    "ok": true,
-   "n": 37,
+   "n": 33,
    "keys": [
     "id",
     "uid",
@@ -66,7 +66,7 @@
   },
   "LaLiga": {
    "ok": true,
-   "n": 30,
+   "n": 26,
    "keys": [
     "id",
     "uid",
@@ -82,7 +82,7 @@
   },
   "Serie A": {
    "ok": true,
-   "n": 29,
+   "n": 26,
    "keys": [
     "id",
     "uid",
@@ -98,7 +98,7 @@
   },
   "Bundesliga": {
    "ok": true,
-   "n": 26,
+   "n": 20,
    "keys": [
     "id",
     "uid",
@@ -140,7 +140,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 137,
+   "n": 149,
    "keys": [
     "id",
     "uid",
@@ -155,7 +155,7 @@
   },
   "NFL": {
    "ok": true,
-   "n": 48,
+   "n": 59,
    "keys": [
     "id",
     "uid",
@@ -172,7 +172,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 148,
+   "n": 143,
    "keys": [
     "id",
     "uid",
@@ -187,7 +187,7 @@
   },
   "UFC": {
    "ok": true,
-   "n": 2,
+   "n": 1,
    "keys": [
     "id",
     "uid",
@@ -258,7 +258,7 @@
   },
   "Top 14": {
    "ok": true,
-   "n": 14,
+   "n": 15,
    "keys": [
     "id",
     "uid",
@@ -315,8 +315,8 @@
  "sample": {
   "Ligue 1": [
    {
-    "name": "AJ Auxerre at Lille",
-    "date": "2026-12-05T16:15Z",
+    "name": "Lyon at Troyes",
+    "date": "2026-12-06T14:00Z",
     "season": {
      "year": 2026,
      "type": 14252,
@@ -343,7 +343,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "6-3-3",
+       "summary": "3-2-7",
        "abbreviation": "Total"
       }
      ]
@@ -425,8 +425,8 @@
   ],
   "Premier League": [
    {
-    "name": "Liverpool at Chelsea",
-    "date": "2026-12-05T12:30Z",
+    "name": "Fulham at Everton",
+    "date": "2026-12-06T14:00Z",
     "season": {
      "year": 2026,
      "type": 14308,
@@ -453,7 +453,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "6-1-6",
+       "summary": "4-5-4",
        "abbreviation": "Total"
       }
      ]
@@ -462,8 +462,8 @@
   ],
   "LaLiga": [
    {
-    "name": "Deportivo at Racing Santander",
-    "date": "2026-12-05T13:00Z",
+    "name": "Elche at Osasuna",
+    "date": "2026-12-06T13:00Z",
     "season": {
      "year": 2026,
      "type": 14357,
@@ -490,7 +490,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "6-2-6",
+       "summary": "4-4-6",
        "abbreviation": "Total"
       }
      ]
@@ -499,8 +499,8 @@
   ],
   "Serie A": [
    {
-    "name": "Como at Monza",
-    "date": "2026-12-05T14:00Z",
+    "name": "Torino at Genoa",
+    "date": "2026-12-06T11:30Z",
     "season": {
      "year": 2026,
      "type": 14240,
@@ -527,7 +527,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "3-1-9",
+       "summary": "5-1-7",
        "abbreviation": "Total"
       }
      ]
@@ -536,8 +536,8 @@
   ],
   "Bundesliga": [
    {
-    "name": "Hamburg SV at 1. FC Union Berlin",
-    "date": "2026-12-05T14:30Z",
+    "name": "Borussia Dortmund at Schalke 04",
+    "date": "2026-12-06T14:30Z",
     "season": {
      "year": 2026,
      "type": 14358,
@@ -603,19 +603,14 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "Boston Celtics at Detroit Pistons",
-    "date": "2026-12-06T00:30Z",
+    "name": "Phoenix Suns at Houston Rockets",
+    "date": "2026-12-06T20:30Z",
     "season": {
      "year": 2027,
      "type": 2,
      "slug": "regular-season"
     },
-    "notes": [
-     {
-      "type": "event",
-      "headline": "NBA Cup - Quarterfinals"
-     }
-    ],
+    "notes": [],
     "type": {
      "id": "1",
      "abbreviation": "STD"
@@ -642,17 +637,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "14-7"
+       "summary": "17-5"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "6-4"
+       "summary": "12-1"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "8-3"
+       "summary": "5-4"
       }
      ]
     }
@@ -715,8 +710,8 @@
   ],
   "NHL": [
    {
-    "name": "Detroit Red Wings at Boston Bruins",
-    "date": "2026-12-05T18:00Z",
+    "name": "San Jose Sharks at Pittsburgh Penguins",
+    "date": "2026-12-06T20:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -752,19 +747,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "16-10-1"
+       "summary": "10-17-2"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "10-7-0"
+       "summary": "5-8-1"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "6-3-1"
+       "summary": "5-9-1"
       }
      ]
     }
@@ -772,16 +767,16 @@
   ],
   "UFC": [
    {
-    "name": "UFC Fight Night: Adesanya vs Kopylov",
-    "date": "2026-12-05T15:00Z",
+    "name": "UFC 335: Oliveira vs. Lopes",
+    "date": "2026-12-12T22:00Z",
     "season": {
      "year": 2026,
      "type": 2,
      "slug": "regular-season"
     },
     "type": {
-     "id": "972",
-     "abbreviation": "Middleweight"
+     "id": "956",
+     "abbreviation": "Flyweight"
     },
     "competitor0": {
      "team": [],
@@ -790,7 +785,7 @@
        "name": "overall",
        "abbreviation": "TOT",
        "type": "total",
-       "summary": "18-8-0"
+       "summary": "12-3-0"
       }
      ]
     }
@@ -837,8 +832,8 @@
   ],
   "Top 14": [
    {
-    "name": "Stade Toulousain vs Racing 92",
-    "date": "2026-12-05T13:30Z",
+    "name": "Toulon vs Bordeaux Begles",
+    "date": "2026-12-06T20:05Z",
     "season": {
      "year": 2027,
      "type": 1,
@@ -865,7 +860,7 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "LWLWW"
+       "summary": "LWWWW"
       }
      ]
     }
@@ -901,7 +896,7 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "WWWWT"
+       "summary": "TWWWW"
       }
      ]
     }
