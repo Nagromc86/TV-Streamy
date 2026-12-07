@@ -25,6 +25,10 @@ video{width:100%;height:100%;max-height:calc(100vh - 170px);background:#000;disp
 .code input{width:64px;height:72px;text-align:center;font-size:2rem;font-weight:700;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--text)}
 .code input:focus{outline:none;border-color:var(--red)}
 .err{color:#FF6B6B;min-height:1.4em}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:36em}
+.acts a,.acts button{text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:11px 18px;font-weight:700;background:var(--surface);color:var(--text);cursor:pointer;font:inherit;font-weight:700}
+.acts .red{background:var(--red);color:#fff}
+.hint{color:var(--muted);font-size:.86rem;max-width:36em;margin:0}
 .meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .meta img{width:54px;height:54px;object-fit:cover;border-radius:10px;background:var(--surface)}
 .meta .t{flex:1;min-width:0}
@@ -69,6 +73,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px}
     <div class="cover" id="fail" hidden>
       <h1>Ce navigateur ne peut pas lire cette vidéo</h1>
       <p id="failmsg">Essaie avec Chrome, Edge ou Firefox sur un ordinateur, ou une autre vidéo.</p>
+      <div class="acts" id="failacts"></div>
+      <p class="hint" id="failhint"></p>
     </div>
   </div>
   <div class="meta" id="meta" hidden>
@@ -121,11 +127,12 @@ function start(s){
       player.on(mp.Events.ERROR,function(){retry(s)});
       go();
     }else if(s.alt)hls(q('/hls.m3u8')+g);
-    else fail('Ce navigateur ne lit pas les chaînes dans ce format. Essaie Chrome, Edge ou Firefox, sur un ordinateur ou un téléphone Android.');
+    else fail('Ce navigateur ne lit pas les chaînes dans ce format. Le lecteur gratuit VLC, lui, la lit directement.');
   }else if(s.kind==='hls')hls(q('/hls.m3u8')+g);
   else{
     v.src=q('/file')+g;
-    v.addEventListener('loadedmetadata',function once(){v.removeEventListener('loadedmetadata',once);if(s.startMs>5000)try{v.currentTime=s.startMs/1000}catch(e){}},{once:true});
+    v.addEventListener('loadedmetadata',function once(){v.removeEventListener('loadedmetadata',once);if(s.startMs>5000)try{v.currentTime=s.startMs/1000}catch(e){}
+      setTimeout(function(){if(cur===s&&v.readyState>=1&&!v.videoWidth)fail('Ce navigateur reçoit le son mais ne sait pas décoder l\'image de cette vidéo (souvent du HEVC). Le lecteur gratuit VLC la lit sans problème.',true)},2500)},{once:true});
     go();
   }
 }
@@ -133,10 +140,39 @@ function hls(src){
   if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=src;go();return}
   if(window.Hls&&Hls.isSupported()){player=new Hls({lowLatencyMode:false,backBufferLength:30});player.loadSource(src);player.attachMedia(v);
     player.on(Hls.Events.ERROR,function(ev,d){if(d&&d.fatal)retry(cur)});go();return}
-  fail('Ce navigateur ne lit pas les chaînes dans ce format.');
+  fail('Ce navigateur ne lit pas les chaînes dans ce format. Le lecteur gratuit VLC, lui, la lit directement.');
 }
 function retry(s){clearTimeout(retryT);$('spin').hidden=false;retryT=setTimeout(function(){if(cur===s)start(s)},2500)}
-function fail(m){teardown();$('failmsg').textContent=m;show('fail')}
+/* the browser cannot read this format: browsers no longer take add-ons, so the page offers what works on this device:
+   VLC (free, reads every format) opened straight on the video, Microsoft's HEVC extension on Windows, or the address for any player */
+var UA=navigator.userAgent,OS=/Android/i.test(UA)?'android':/iPhone|iPad|iPod/i.test(UA)||(/Macintosh/.test(UA)&&navigator.maxTouchPoints>1)?'ios':/Windows/i.test(UA)?'win':/Mac OS X/i.test(UA)?'mac':'other';
+function streamUrl(){if(!cur)return '';var p=cur.kind==='file'?'/file':cur.kind==='hls'?'/hls.m3u8':'/live.ts';return location.origin+q(p)+'&g='+cur.gen}
+function fail(m,codec){
+  var s=cur,u=streamUrl();teardown();cur=s;$('failmsg').textContent=m;
+  var a=[],hint='';
+  if(u){
+    if(OS==='android'){
+      var x=u.replace(/^https?:\/\//,'');
+      a.push('<a class="red" href="intent://'+x+'#Intent;scheme=http;type=video/*;package=org.videolan.vlc;S.browser_fallback_url='+encodeURIComponent('https://play.google.com/store/apps/details?id=org.videolan.vlc')+';end">▶ Ouvrir dans VLC</a>');
+      a.push('<a href="https://play.google.com/store/apps/details?id=org.videolan.vlc" target="_blank" rel="noopener">Installer VLC</a>');
+      hint='Si VLC n\'est pas installé, le bouton ouvre le Play Store : installe-le, reviens ici et appuie de nouveau sur « Ouvrir dans VLC ».';
+    }else if(OS==='ios'){
+      a.push('<a class="red" href="vlc-x-callback://x-callback-url/stream?url='+encodeURIComponent(u)+'">▶ Ouvrir dans VLC</a>');
+      a.push('<a href="https://apps.apple.com/app/vlc-media-player/id650377962" target="_blank" rel="noopener">Installer VLC</a>');
+      hint='Installe VLC depuis l\'App Store (gratuit), puis appuie sur « Ouvrir dans VLC ».';
+    }else{
+      a.push('<button type="button" class="red" id="m3u">▶ Ouvrir dans VLC</button>');
+      a.push('<a href="https://www.videolan.org/vlc/" target="_blank" rel="noopener">Installer VLC</a>');
+      hint='« Ouvrir dans VLC » télécharge un petit fichier de lecture : ouvre-le, il lance VLC sur la vidéo (installe VLC d\'abord s\'il n\'est pas sur l\'ordinateur).';
+      if(OS==='win'&&codec)hint+=' Pour lire les vidéos HEVC directement dans Edge, tu peux aussi installer l\'extension HEVC de Microsoft (payante, environ 1 €).';
+      if(OS==='win'&&codec)a.push('<a href="https://apps.microsoft.com/detail/9NMZLZ57R3T7" target="_blank" rel="noopener">Extension HEVC (Windows)</a>');
+    }
+    a.push('<button type="button" id="copyurl">Copier l\'adresse de la vidéo</button>');
+  }
+  $('failacts').innerHTML=a.join('');$('failhint').textContent=hint;show('fail');
+  var m3=$('m3u');if(m3)m3.onclick=function(){var b=new Blob(['#EXTM3U\n#EXTINF:-1,'+(s&&s.title||'TV Streamy')+'\n'+u+'\n'],{type:'audio/x-mpegurl'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='tv-streamy.m3u';document.body.appendChild(l);l.click();l.remove()};
+  var cp=$('copyurl');if(cp)cp.onclick=function(){var done=function(){cp.textContent='Adresse copiée ✓'};if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(u).then(done,function(){prompt('Copie cette adresse :',u)});else{var t=document.createElement('textarea');t.value=u;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){}t.remove()}};
+}
 function go(){
   var p=v.play();
   if(p&&p.catch)p.catch(function(){v.muted=true;$('unmute').hidden=false;v.play().catch(function(){})});
@@ -145,7 +181,7 @@ $('unmute').onclick=function(){v.muted=false;v.play().catch(function(){});$('unm
 $('full').onclick=function(){var el=$('stage');(el.requestFullscreen||el.webkitRequestFullscreen||function(){if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()}).call(el)};
 v.addEventListener('playing',function(){$('spin').hidden=true});
 v.addEventListener('waiting',function(){$('spin').hidden=false});
-v.addEventListener('error',function(){if(cur&&cur.kind==='file')fail('Ce navigateur ne sait pas lire ce fichier (format ou codec vidéo). Essaie Chrome ou Edge sur un ordinateur.');else if(cur)retry(cur)});
+v.addEventListener('error',function(){if(cur&&cur.kind==='file')fail('Ce navigateur ne sait pas lire le format de cette vidéo (souvent du MKV ou du HEVC). Les navigateurs n\'acceptent plus de module à installer, mais le lecteur gratuit VLC lit tout.',true);else if(cur)retry(cur)});
 
 /* état envoyé par le téléphone (chaîne, pause, avance) et compte rendu de lecture */
 var polling=false;
