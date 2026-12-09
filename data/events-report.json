@@ -18,7 +18,7 @@
   },
   "Ligue des champions": {
    "ok": true,
-   "n": 18,
+   "n": 9,
    "keys": [
     "id",
     "uid",
@@ -50,7 +50,7 @@
   },
   "Premier League": {
    "ok": true,
-   "n": 33,
+   "n": 40,
    "keys": [
     "id",
     "uid",
@@ -140,7 +140,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 151,
+   "n": 155,
    "keys": [
     "id",
     "uid",
@@ -172,7 +172,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 151,
+   "n": 146,
    "keys": [
     "id",
     "uid",
@@ -342,8 +342,8 @@
   ],
   "Ligue des champions": [
    {
-    "name": "Feyenoord Rotterdam at Viking FK",
-    "date": "2026-12-08T17:45Z",
+    "name": "Como at Real Betis",
+    "date": "2026-12-09T17:45Z",
     "season": {
      "year": 2026,
      "type": 14534,
@@ -370,7 +370,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "1-1-3",
+       "summary": "4-0-1",
        "abbreviation": "Total"
       }
      ]
@@ -594,19 +594,14 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "Boston Celtics at Atlanta Hawks",
-    "date": "2026-12-09T00:00Z",
+    "name": "New York Knicks at Charlotte Hornets",
+    "date": "2026-12-11T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
      "slug": "regular-season"
     },
-    "notes": [
-     {
-      "type": "event",
-      "headline": "NBA Cup - Semifinals"
-     }
-    ],
+    "notes": [],
     "type": {
      "id": "1",
      "abbreviation": "STD"
@@ -633,17 +628,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "14-8"
+       "summary": "5-16"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "6-4"
+       "summary": "4-7"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "8-4"
+       "summary": "1-9"
       }
      ]
     }
@@ -706,8 +701,8 @@
   ],
   "NHL": [
    {
-    "name": "Vegas Golden Knights at Montreal Canadiens",
-    "date": "2026-12-09T00:00Z",
+    "name": "Detroit Red Wings at New Jersey Devils",
+    "date": "2026-12-10T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -743,19 +738,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "15-11-5"
+       "summary": "23-8-0"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "6-7-3"
+       "summary": "13-3-0"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "9-4-2"
+       "summary": "10-5-0"
       }
      ]
     }
