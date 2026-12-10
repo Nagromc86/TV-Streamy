@@ -18,19 +18,8 @@
   },
   "Ligue des champions": {
    "ok": true,
-   "n": 9,
-   "keys": [
-    "id",
-    "uid",
-    "date",
-    "name",
-    "shortName",
-    "season",
-    "competitions",
-    "status",
-    "venue",
-    "links"
-   ]
+   "n": 0,
+   "keys": []
   },
   "Ligue Europa": {
    "ok": true,
@@ -66,7 +55,7 @@
   },
   "LaLiga": {
    "ok": true,
-   "n": 21,
+   "n": 20,
    "keys": [
     "id",
     "uid",
@@ -140,7 +129,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 155,
+   "n": 164,
    "keys": [
     "id",
     "uid",
@@ -155,7 +144,7 @@
   },
   "NFL": {
    "ok": true,
-   "n": 47,
+   "n": 48,
    "keys": [
     "id",
     "uid",
@@ -172,7 +161,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 146,
+   "n": 151,
    "keys": [
     "id",
     "uid",
@@ -340,43 +329,7 @@
     }
    }
   ],
-  "Ligue des champions": [
-   {
-    "name": "Como at Real Betis",
-    "date": "2026-12-09T17:45Z",
-    "season": {
-     "year": 2026,
-     "type": 14534,
-     "slug": "league-phase"
-    },
-    "notes": [],
-    "competitor0": {
-     "team": [
-      "id",
-      "uid",
-      "abbreviation",
-      "displayName",
-      "shortDisplayName",
-      "name",
-      "location",
-      "color",
-      "alternateColor",
-      "isActive",
-      "logo",
-      "links",
-      "venue"
-     ],
-     "records": [
-      {
-       "name": "All Splits",
-       "type": "total",
-       "summary": "4-0-1",
-       "abbreviation": "Total"
-      }
-     ]
-    }
-   }
-  ],
+  "Ligue des champions": [],
   "Ligue Europa": [
    {
     "name": "TSG Hoffenheim at Anderlecht",
@@ -400,7 +353,8 @@
       "alternateColor",
       "isActive",
       "logo",
-      "links"
+      "links",
+      "venue"
      ],
      "records": [
       {
@@ -452,8 +406,8 @@
   ],
   "LaLiga": [
    {
-    "name": "Athletic Club at Rayo Vallecano",
-    "date": "2026-12-09T19:00Z",
+    "name": "Sevilla at Elche",
+    "date": "2026-12-11T20:00Z",
     "season": {
      "year": 2026,
      "type": 14357,
@@ -480,7 +434,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "5-3-6",
+       "summary": "2-5-8",
        "abbreviation": "Total"
       }
      ]
@@ -701,8 +655,8 @@
   ],
   "NHL": [
    {
-    "name": "Detroit Red Wings at New Jersey Devils",
-    "date": "2026-12-10T00:00Z",
+    "name": "Edmonton Oilers at Buffalo Sabres",
+    "date": "2026-12-11T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -738,19 +692,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "23-8-0"
+       "summary": "13-12-5"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "13-3-0"
+       "summary": "5-7-0"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "10-5-0"
+       "summary": "8-5-5"
       }
      ]
     }
