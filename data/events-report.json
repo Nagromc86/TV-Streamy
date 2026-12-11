@@ -23,23 +23,12 @@
   },
   "Ligue Europa": {
    "ok": true,
-   "n": 18,
-   "keys": [
-    "id",
-    "uid",
-    "date",
-    "name",
-    "shortName",
-    "season",
-    "competitions",
-    "status",
-    "venue",
-    "links"
-   ]
+   "n": 0,
+   "keys": []
   },
   "Premier League": {
    "ok": true,
-   "n": 40,
+   "n": 41,
    "keys": [
     "id",
     "uid",
@@ -129,7 +118,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 164,
+   "n": 157,
    "keys": [
     "id",
     "uid",
@@ -144,7 +133,7 @@
   },
   "NFL": {
    "ok": true,
-   "n": 48,
+   "n": 47,
    "keys": [
     "id",
     "uid",
@@ -161,7 +150,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 151,
+   "n": 145,
    "keys": [
     "id",
     "uid",
@@ -330,43 +319,7 @@
    }
   ],
   "Ligue des champions": [],
-  "Ligue Europa": [
-   {
-    "name": "TSG Hoffenheim at Anderlecht",
-    "date": "2026-12-10T17:45Z",
-    "season": {
-     "year": 2026,
-     "type": 14540,
-     "slug": "league-phase"
-    },
-    "notes": [],
-    "competitor0": {
-     "team": [
-      "id",
-      "uid",
-      "abbreviation",
-      "displayName",
-      "shortDisplayName",
-      "name",
-      "location",
-      "color",
-      "alternateColor",
-      "isActive",
-      "logo",
-      "links",
-      "venue"
-     ],
-     "records": [
-      {
-       "name": "All Splits",
-       "type": "total",
-       "summary": "3-0-2",
-       "abbreviation": "Total"
-      }
-     ]
-    }
-   }
-  ],
+  "Ligue Europa": [],
   "Premier League": [
    {
     "name": "Brentford at Fulham",
@@ -548,17 +501,22 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "New York Knicks at Charlotte Hornets",
-    "date": "2026-12-11T00:00Z",
+    "name": "San Antonio Spurs at Boston Celtics",
+    "date": "2026-12-12T01:00Z",
     "season": {
      "year": 2027,
      "type": 2,
      "slug": "regular-season"
     },
-    "notes": [],
+    "notes": [
+     {
+      "type": "event",
+      "headline": "NBA Cup Championship"
+     }
+    ],
     "type": {
-     "id": "1",
-     "abbreviation": "STD"
+     "id": "39",
+     "abbreviation": "CC"
     },
     "competitor0": {
      "team": [
@@ -576,32 +534,14 @@
       "links",
       "logo",
       "logoDark"
-     ],
-     "records": [
-      {
-       "name": "overall",
-       "abbreviation": "Total",
-       "type": "total",
-       "summary": "5-16"
-      },
-      {
-       "name": "Home",
-       "type": "home",
-       "summary": "4-7"
-      },
-      {
-       "name": "Road",
-       "type": "road",
-       "summary": "1-9"
-      }
      ]
     }
    }
   ],
   "NFL": [
    {
-    "name": "Minnesota Vikings at New England Patriots",
-    "date": "2026-12-11T01:15Z",
+    "name": "Kansas City Chiefs at Cincinnati Bengals",
+    "date": "2026-12-13T18:00Z",
     "season": {
      "year": 2026,
      "type": 2,
@@ -637,7 +577,7 @@
        "name": "overall",
        "abbreviation": "Any",
        "type": "total",
-       "summary": "7-5"
+       "summary": "8-4"
       },
       {
        "name": "Home",
@@ -647,7 +587,7 @@
       {
        "name": "Road",
        "type": "road",
-       "summary": "3-4"
+       "summary": "4-3"
       }
      ]
     }
@@ -655,8 +595,8 @@
   ],
   "NHL": [
    {
-    "name": "Edmonton Oilers at Buffalo Sabres",
-    "date": "2026-12-11T00:00Z",
+    "name": "New York Rangers at Detroit Red Wings",
+    "date": "2026-12-12T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -692,19 +632,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "13-12-5"
+       "summary": "10-17-3"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "5-7-0"
+       "summary": "5-10-1"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "8-5-5"
+       "summary": "5-7-2"
       }
      ]
     }
