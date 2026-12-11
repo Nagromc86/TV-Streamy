@@ -1,0 +1,127 @@
+{
+ "week": "2026-12-06",
+ "films": [
+  {
+   "rank": 1,
+   "title": "Le Noël sans fin de la famille Berger",
+   "season": "N/A",
+   "weeks": 1
+  },
+  {
+   "rank": 2,
+   "title": "The Hunchback, Soul of Paris",
+   "season": "N/A",
+   "weeks": 2
+  },
+  {
+   "rank": 3,
+   "title": "In a Holidaze",
+   "season": "N/A",
+   "weeks": 1
+  },
+  {
+   "rank": 4,
+   "title": "All That We Never Were",
+   "season": "N/A",
+   "weeks": 1
+  },
+  {
+   "rank": 5,
+   "title": "Guarding Stars",
+   "season": "N/A",
+   "weeks": 3
+  },
+  {
+   "rank": 6,
+   "title": "Materialists",
+   "season": "N/A",
+   "weeks": 1
+  },
+  {
+   "rank": 7,
+   "title": "The Mosquito Bowl",
+   "season": "N/A",
+   "weeks": 2
+  },
+  {
+   "rank": 8,
+   "title": "Steps",
+   "season": "N/A",
+   "weeks": 3
+  },
+  {
+   "rank": 9,
+   "title": "Dr. Seuss' The Grinch",
+   "season": "N/A",
+   "weeks": 23
+  },
+  {
+   "rank": 10,
+   "title": "Drift Away",
+   "season": "N/A",
+   "weeks": 1
+  }
+ ],
+ "tv": [
+  {
+   "rank": 1,
+   "title": "Trinity",
+   "season": "Trinity: Season 1",
+   "weeks": 1
+  },
+  {
+   "rank": 2,
+   "title": "The Hunting Wives",
+   "season": "The Hunting Wives: Season 1",
+   "weeks": 1
+  },
+  {
+   "rank": 3,
+   "title": "From",
+   "season": "From: Season 1",
+   "weeks": 2
+  },
+  {
+   "rank": 4,
+   "title": "The Countess of Monte Cristo",
+   "season": "The Countess of Monte Cristo: Limited Series",
+   "weeks": 3
+  },
+  {
+   "rank": 5,
+   "title": "Pride and Prejudice",
+   "season": "Pride and Prejudice: Limited Series",
+   "weeks": 1
+  },
+  {
+   "rank": 6,
+   "title": "From",
+   "season": "From: Season 2",
+   "weeks": 2
+  },
+  {
+   "rank": 7,
+   "title": "From",
+   "season": "From: Season 3",
+   "weeks": 1
+  },
+  {
+   "rank": 8,
+   "title": "Salish's 12 Games of Christmas",
+   "season": "Salish's 12 Games of Christmas: Season 1",
+   "weeks": 2
+  },
+  {
+   "rank": 9,
+   "title": "Toos: The Van der Valk Kidnapping",
+   "season": "Toos: The Van der Valk Kidnapping: Limited Series",
+   "weeks": 1
+  },
+  {
+   "rank": 10,
+   "title": "The Hunting Wives",
+   "season": "The Hunting Wives: Season 2",
+   "weeks": 1
+  }
+ ]
+}
