@@ -2,7 +2,7 @@
  "report": {
   "Ligue 1": {
    "ok": true,
-   "n": 9,
+   "n": 13,
    "keys": [
     "id",
     "uid",
@@ -28,7 +28,7 @@
   },
   "Premier League": {
    "ok": true,
-   "n": 41,
+   "n": 48,
    "keys": [
     "id",
     "uid",
@@ -44,7 +44,7 @@
   },
   "LaLiga": {
    "ok": true,
-   "n": 20,
+   "n": 23,
    "keys": [
     "id",
     "uid",
@@ -60,7 +60,7 @@
   },
   "Serie A": {
    "ok": true,
-   "n": 20,
+   "n": 24,
    "keys": [
     "id",
     "uid",
@@ -76,7 +76,7 @@
   },
   "Bundesliga": {
    "ok": true,
-   "n": 18,
+   "n": 17,
    "keys": [
     "id",
     "uid",
@@ -118,7 +118,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 157,
+   "n": 166,
    "keys": [
     "id",
     "uid",
@@ -150,7 +150,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 145,
+   "n": 155,
    "keys": [
     "id",
     "uid",
@@ -181,7 +181,7 @@
   },
   "Tennis ATP": {
    "ok": true,
-   "n": 1,
+   "n": 3,
    "keys": [
     "id",
     "uid",
@@ -201,7 +201,7 @@
   },
   "Tennis WTA": {
    "ok": true,
-   "n": 1,
+   "n": 3,
    "keys": [
     "id",
     "uid",
@@ -226,7 +226,7 @@
   },
   "Top 14": {
    "ok": true,
-   "n": 14,
+   "n": 20,
    "keys": [
     "id",
     "uid",
@@ -241,7 +241,7 @@
   },
   "Champions Cup": {
    "ok": true,
-   "n": 12,
+   "n": 10,
    "keys": [
     "id",
     "uid",
@@ -283,8 +283,8 @@
  "sample": {
   "Ligue 1": [
    {
-    "name": "Toulouse at AJ Auxerre",
-    "date": "2026-12-11T19:45Z",
+    "name": "Paris FC at Paris Saint-Germain",
+    "date": "2026-12-12T16:15Z",
     "season": {
      "year": 2026,
      "type": 14252,
@@ -311,7 +311,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "3-3-7",
+       "summary": "11-2-1",
        "abbreviation": "Total"
       }
      ]
@@ -350,7 +350,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "2-7-5",
+       "summary": "2-7-6",
        "abbreviation": "Total"
       }
      ]
@@ -359,8 +359,8 @@
   ],
   "LaLiga": [
    {
-    "name": "Sevilla at Elche",
-    "date": "2026-12-11T20:00Z",
+    "name": "Alavés at Levante",
+    "date": "2026-12-12T13:00Z",
     "season": {
      "year": 2026,
      "type": 14357,
@@ -387,7 +387,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "2-5-8",
+       "summary": "2-7-7",
        "abbreviation": "Total"
       }
      ]
@@ -396,8 +396,8 @@
   ],
   "Serie A": [
    {
-    "name": "Frosinone at Udinese",
-    "date": "2026-12-11T19:45Z",
+    "name": "Venezia at Cagliari",
+    "date": "2026-12-12T14:00Z",
     "season": {
      "year": 2026,
      "type": 14240,
@@ -424,7 +424,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "2-3-9",
+       "summary": "5-2-8",
        "abbreviation": "Total"
       }
      ]
@@ -433,8 +433,8 @@
   ],
   "Bundesliga": [
    {
-    "name": "Schalke 04 at Hamburg SV",
-    "date": "2026-12-11T19:30Z",
+    "name": "FC Augsburg at Borussia Dortmund",
+    "date": "2026-12-12T14:30Z",
     "season": {
      "year": 2026,
      "type": 14358,
@@ -461,7 +461,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "5-1-6",
+       "summary": "9-3-1",
        "abbreviation": "Total"
       }
      ]
@@ -501,22 +501,17 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "San Antonio Spurs at Boston Celtics",
-    "date": "2026-12-12T01:00Z",
+    "name": "Milwaukee Bucks at Memphis Grizzlies",
+    "date": "2026-12-12T22:00Z",
     "season": {
      "year": 2027,
      "type": 2,
      "slug": "regular-season"
     },
-    "notes": [
-     {
-      "type": "event",
-      "headline": "NBA Cup Championship"
-     }
-    ],
+    "notes": [],
     "type": {
-     "id": "39",
-     "abbreviation": "CC"
+     "id": "1",
+     "abbreviation": "STD"
     },
     "competitor0": {
      "team": [
@@ -534,6 +529,24 @@
       "links",
       "logo",
       "logoDark"
+     ],
+     "records": [
+      {
+       "name": "overall",
+       "abbreviation": "Total",
+       "type": "total",
+       "summary": "16-9"
+      },
+      {
+       "name": "Home",
+       "type": "home",
+       "summary": "5-6"
+      },
+      {
+       "name": "Road",
+       "type": "road",
+       "summary": "11-3"
+      }
      ]
     }
    }
@@ -595,8 +608,8 @@
   ],
   "NHL": [
    {
-    "name": "New York Rangers at Detroit Red Wings",
-    "date": "2026-12-12T00:00Z",
+    "name": "New Jersey Devils at Boston Bruins",
+    "date": "2026-12-12T18:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -632,19 +645,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "10-17-3"
+       "summary": "18-11-1"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "5-10-1"
+       "summary": "11-7-0"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "5-7-2"
+       "summary": "7-4-1"
       }
      ]
     }
@@ -689,7 +702,7 @@
   "Tennis WTA": [
    {
     "name": "Open BLS de Limoges",
-    "date": "2026-12-14T05:00Z",
+    "date": "2026-12-13T05:00Z",
     "season": {
      "year": 2026,
      "type": 2
@@ -735,8 +748,8 @@
   ],
   "Champions Cup": [
    {
-    "name": "Glasgow Warriors vs Pau",
-    "date": "2026-12-11T20:00Z",
+    "name": "Lions vs Stade Toulousain",
+    "date": "2026-12-12T13:20Z",
     "season": {
      "year": 2027,
      "type": 1,
@@ -763,7 +776,7 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "TWWWW"
+       "summary": "WLLLL"
       }
      ]
     }
