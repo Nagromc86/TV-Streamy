@@ -2,7 +2,7 @@
  "report": {
   "Ligue 1": {
    "ok": true,
-   "n": 12,
+   "n": 9,
    "keys": [
     "id",
     "uid",
@@ -28,7 +28,7 @@
   },
   "Premier League": {
    "ok": true,
-   "n": 46,
+   "n": 41,
    "keys": [
     "id",
     "uid",
@@ -44,7 +44,7 @@
   },
   "LaLiga": {
    "ok": true,
-   "n": 24,
+   "n": 21,
    "keys": [
     "id",
     "uid",
@@ -60,7 +60,7 @@
   },
   "Serie A": {
    "ok": true,
-   "n": 26,
+   "n": 22,
    "keys": [
     "id",
     "uid",
@@ -76,7 +76,7 @@
   },
   "Bundesliga": {
    "ok": true,
-   "n": 12,
+   "n": 9,
    "keys": [
     "id",
     "uid",
@@ -133,7 +133,7 @@
   },
   "NFL": {
    "ok": true,
-   "n": 61,
+   "n": 49,
    "keys": [
     "id",
     "uid",
@@ -145,12 +145,13 @@
     "competitions",
     "links",
     "weather",
-    "status"
+    "status",
+    "tuneInPrompt"
    ]
   },
   "NHL": {
    "ok": true,
-   "n": 147,
+   "n": 150,
    "keys": [
     "id",
     "uid",
@@ -190,7 +191,7 @@
   },
   "Tennis WTA": {
    "ok": true,
-   "n": 3,
+   "n": 4,
    "keys": [
     "id",
     "uid",
@@ -230,18 +231,8 @@
   },
   "Champions Cup": {
    "ok": true,
-   "n": 3,
-   "keys": [
-    "id",
-    "uid",
-    "date",
-    "name",
-    "shortName",
-    "season",
-    "competitions",
-    "links",
-    "status"
-   ]
+   "n": 0,
+   "keys": []
   },
   "Tournoi des 6 Nations": {
    "ok": true,
@@ -272,8 +263,8 @@
  "sample": {
   "Ligue 1": [
    {
-    "name": "Lille at Lorient",
-    "date": "2026-12-13T14:00Z",
+    "name": "Marseille at Brest",
+    "date": "2027-01-02T16:00Z",
     "season": {
      "year": 2026,
      "type": 14252,
@@ -300,7 +291,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "6-4-4",
+       "summary": "6-3-5",
        "abbreviation": "Total"
       }
      ]
@@ -311,8 +302,8 @@
   "Ligue Europa": [],
   "Premier League": [
    {
-    "name": "AFC Bournemouth at Arsenal",
-    "date": "2026-12-13T14:00Z",
+    "name": "Tottenham Hotspur at Hull City",
+    "date": "2026-12-14T20:00Z",
     "season": {
      "year": 2026,
      "type": 14308,
@@ -339,7 +330,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "10-4-1",
+       "summary": "5-6-3",
        "abbreviation": "Total"
       }
      ]
@@ -348,8 +339,8 @@
   ],
   "LaLiga": [
    {
-    "name": "Valencia at Atlético Madrid",
-    "date": "2026-12-13T13:00Z",
+    "name": "Celta Vigo at Espanyol",
+    "date": "2026-12-14T20:00Z",
     "season": {
      "year": 2026,
      "type": 14357,
@@ -376,7 +367,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "11-2-4",
+       "summary": "4-5-6",
        "abbreviation": "Total"
       }
      ]
@@ -385,8 +376,8 @@
   ],
   "Serie A": [
    {
-    "name": "AS Roma at Lazio",
-    "date": "2026-12-13T11:30Z",
+    "name": "Genoa at Atalanta",
+    "date": "2026-12-14T17:30Z",
     "season": {
      "year": 2026,
      "type": 14240,
@@ -413,7 +404,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "12-3-0",
+       "summary": "6-4-5",
        "abbreviation": "Total"
       }
      ]
@@ -422,8 +413,8 @@
   ],
   "Bundesliga": [
    {
-    "name": "SC Freiburg at Mainz",
-    "date": "2026-12-13T14:30Z",
+    "name": "Werder Bremen at Bayern Munich",
+    "date": "2026-12-18T19:30Z",
     "season": {
      "year": 2026,
      "type": 14358,
@@ -450,7 +441,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "5-1-7",
+       "summary": "7-5-1",
        "abbreviation": "Total"
       }
      ]
@@ -490,8 +481,8 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "Boston Celtics at Brooklyn Nets",
-    "date": "2026-12-13T20:00Z",
+    "name": "Toronto Raptors at Charlotte Hornets",
+    "date": "2026-12-15T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -524,17 +515,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "8-15"
+       "summary": "6-17"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "2-7"
+       "summary": "4-8"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "6-8"
+       "summary": "2-9"
       }
      ]
     }
@@ -542,8 +533,8 @@
   ],
   "NFL": [
    {
-    "name": "Kansas City Chiefs at Cincinnati Bengals",
-    "date": "2026-12-13T18:00Z",
+    "name": "Pittsburgh Steelers at Jacksonville Jaguars",
+    "date": "2026-12-15T01:15Z",
     "season": {
      "year": 2026,
      "type": 2,
@@ -584,12 +575,12 @@
       {
        "name": "Home",
        "type": "home",
-       "summary": "4-1"
+       "summary": "5-1"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "4-3"
+       "summary": "3-3"
       }
      ]
     }
@@ -597,8 +588,8 @@
   ],
   "NHL": [
    {
-    "name": "Boston Bruins at Carolina Hurricanes",
-    "date": "2026-12-13T18:00Z",
+    "name": "Buffalo Sabres at Ottawa Senators",
+    "date": "2026-12-14T19:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -634,19 +625,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "24-4-3"
+       "summary": "22-9-4"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "12-2-2"
+       "summary": "12-3-3"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "12-2-1"
+       "summary": "10-6-1"
       }
      ]
     }
@@ -655,10 +646,10 @@
   "UFC": [],
   "Tennis ATP": [
    {
-    "name": "Next Gen ATP Finals",
-    "date": "2026-12-09T05:00Z",
+    "name": "Brisbane International presented by ANZ",
+    "date": "2027-01-03T05:00Z",
     "season": {
-     "year": 2026,
+     "year": 2027,
      "type": 2
     }
    }
@@ -710,42 +701,7 @@
     }
    }
   ],
-  "Champions Cup": [
-   {
-    "name": "Exeter Chiefs vs Connacht",
-    "date": "2026-12-13T13:00Z",
-    "season": {
-     "year": 2027,
-     "type": 1,
-     "slug": "202324-european-rugby-champions-cup"
-    },
-    "notes": [],
-    "competitor0": {
-     "team": [
-      "id",
-      "uid",
-      "name",
-      "abbreviation",
-      "displayName",
-      "shortDisplayName",
-      "color",
-      "isActive",
-      "venue",
-      "links",
-      "logo",
-      "logoDark"
-     ],
-     "records": [
-      {
-       "name": "overall",
-       "abbreviation": "Total",
-       "type": "total",
-       "summary": "TWLLL"
-      }
-     ]
-    }
-   }
-  ],
+  "Champions Cup": [],
   "Tournoi des 6 Nations": []
  }
 }
