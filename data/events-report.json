@@ -28,7 +28,7 @@
   },
   "Premier League": {
    "ok": true,
-   "n": 41,
+   "n": 45,
    "keys": [
     "id",
     "uid",
@@ -44,7 +44,7 @@
   },
   "LaLiga": {
    "ok": true,
-   "n": 21,
+   "n": 20,
    "keys": [
     "id",
     "uid",
@@ -60,7 +60,7 @@
   },
   "Serie A": {
    "ok": true,
-   "n": 22,
+   "n": 23,
    "keys": [
     "id",
     "uid",
@@ -118,7 +118,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 166,
+   "n": 164,
    "keys": [
     "id",
     "uid",
@@ -133,7 +133,7 @@
   },
   "NFL": {
    "ok": true,
-   "n": 49,
+   "n": 48,
    "keys": [
     "id",
     "uid",
@@ -145,13 +145,12 @@
     "competitions",
     "links",
     "weather",
-    "status",
-    "tuneInPrompt"
+    "status"
    ]
   },
   "NHL": {
    "ok": true,
-   "n": 150,
+   "n": 154,
    "keys": [
     "id",
     "uid",
@@ -302,8 +301,8 @@
   "Ligue Europa": [],
   "Premier League": [
    {
-    "name": "Tottenham Hotspur at Hull City",
-    "date": "2026-12-14T20:00Z",
+    "name": "Newcastle United at Brentford",
+    "date": "2026-12-19T12:30Z",
     "season": {
      "year": 2026,
      "type": 14308,
@@ -330,7 +329,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "5-6-3",
+       "summary": "6-7-2",
        "abbreviation": "Total"
       }
      ]
@@ -339,8 +338,8 @@
   ],
   "LaLiga": [
    {
-    "name": "Celta Vigo at Espanyol",
-    "date": "2026-12-14T20:00Z",
+    "name": "Racing Santander at Sevilla",
+    "date": "2026-12-19T13:00Z",
     "season": {
      "year": 2026,
      "type": 14357,
@@ -367,7 +366,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "4-5-6",
+       "summary": "7-5-4",
        "abbreviation": "Total"
       }
      ]
@@ -376,8 +375,8 @@
   ],
   "Serie A": [
    {
-    "name": "Genoa at Atalanta",
-    "date": "2026-12-14T17:30Z",
+    "name": "Lazio at Frosinone",
+    "date": "2026-12-18T17:30Z",
     "season": {
      "year": 2026,
      "type": 14240,
@@ -404,7 +403,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "6-4-5",
+       "summary": "8-3-4",
        "abbreviation": "Total"
       }
      ]
@@ -481,8 +480,8 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "Toronto Raptors at Charlotte Hornets",
-    "date": "2026-12-15T00:00Z",
+    "name": "San Antonio Spurs at Cleveland Cavaliers",
+    "date": "2026-12-16T01:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -515,17 +514,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "6-17"
+       "summary": "10-15"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "4-8"
+       "summary": "7-7"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "2-9"
+       "summary": "3-8"
       }
      ]
     }
@@ -533,8 +532,8 @@
   ],
   "NFL": [
    {
-    "name": "Pittsburgh Steelers at Jacksonville Jaguars",
-    "date": "2026-12-15T01:15Z",
+    "name": "San Francisco 49ers at Los Angeles Chargers",
+    "date": "2026-12-18T01:15Z",
     "season": {
      "year": 2026,
      "type": 2,
@@ -570,17 +569,17 @@
        "name": "overall",
        "abbreviation": "Any",
        "type": "total",
-       "summary": "8-4"
+       "summary": "2-11"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "5-1"
+       "summary": "0-6"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "3-3"
+       "summary": "2-5"
       }
      ]
     }
@@ -588,8 +587,8 @@
   ],
   "NHL": [
    {
-    "name": "Buffalo Sabres at Ottawa Senators",
-    "date": "2026-12-14T19:00Z",
+    "name": "Florida Panthers at Boston Bruins",
+    "date": "2026-12-16T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -625,19 +624,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "22-9-4"
+       "summary": "18-13-1"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "12-3-3"
+       "summary": "11-8-0"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "10-6-1"
+       "summary": "7-5-1"
       }
      ]
     }
