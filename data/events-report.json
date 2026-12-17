@@ -28,7 +28,7 @@
   },
   "Premier League": {
    "ok": true,
-   "n": 49,
+   "n": 50,
    "keys": [
     "id",
     "uid",
@@ -60,7 +60,7 @@
   },
   "Serie A": {
    "ok": true,
-   "n": 28,
+   "n": 30,
    "keys": [
     "id",
     "uid",
@@ -118,7 +118,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 167,
+   "n": 166,
    "keys": [
     "id",
     "uid",
@@ -150,7 +150,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 147,
+   "n": 153,
    "keys": [
     "id",
     "uid",
@@ -480,8 +480,8 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "Washington Wizards at Boston Celtics",
-    "date": "2026-12-17T00:00Z",
+    "name": "Portland Trail Blazers at Indiana Pacers",
+    "date": "2026-12-18T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -514,17 +514,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "18-8"
+       "summary": "11-15"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "8-2"
+       "summary": "6-6"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "10-6"
+       "summary": "5-8"
       }
      ]
     }
@@ -587,8 +587,8 @@
   ],
   "NHL": [
    {
-    "name": "New York Rangers at Philadelphia Flyers",
-    "date": "2026-12-17T00:30Z",
+    "name": "St. Louis Blues at Boston Bruins",
+    "date": "2026-12-18T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -624,19 +624,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "12-17-6"
+       "summary": "19-13-1"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "7-7-3"
+       "summary": "12-8-0"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "5-10-3"
+       "summary": "7-5-1"
       }
      ]
     }
