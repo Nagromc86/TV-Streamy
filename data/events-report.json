@@ -44,7 +44,7 @@
   },
   "LaLiga": {
    "ok": true,
-   "n": 20,
+   "n": 21,
    "keys": [
     "id",
     "uid",
@@ -76,7 +76,7 @@
   },
   "Bundesliga": {
    "ok": true,
-   "n": 9,
+   "n": 10,
    "keys": [
     "id",
     "uid",
@@ -118,7 +118,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 166,
+   "n": 171,
    "keys": [
     "id",
     "uid",
@@ -133,7 +133,7 @@
   },
   "NFL": {
    "ok": true,
-   "n": 48,
+   "n": 47,
    "keys": [
     "id",
     "uid",
@@ -150,7 +150,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 153,
+   "n": 150,
    "keys": [
     "id",
     "uid",
@@ -230,8 +230,18 @@
   },
   "Champions Cup": {
    "ok": true,
-   "n": 0,
-   "keys": []
+   "n": 1,
+   "keys": [
+    "id",
+    "uid",
+    "date",
+    "name",
+    "shortName",
+    "season",
+    "competitions",
+    "links",
+    "status"
+   ]
   },
   "Tournoi des 6 Nations": {
    "ok": true,
@@ -480,8 +490,8 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "Portland Trail Blazers at Indiana Pacers",
-    "date": "2026-12-18T00:00Z",
+    "name": "Oklahoma City Thunder at Charlotte Hornets",
+    "date": "2026-12-19T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -514,17 +524,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "11-15"
+       "summary": "8-17"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "6-6"
+       "summary": "6-8"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "5-8"
+       "summary": "2-9"
       }
      ]
     }
@@ -532,8 +542,8 @@
   ],
   "NFL": [
    {
-    "name": "San Francisco 49ers at Los Angeles Chargers",
-    "date": "2026-12-18T01:15Z",
+    "name": "Seattle Seahawks at Philadelphia Eagles",
+    "date": "2026-12-19T22:00Z",
     "season": {
      "year": 2026,
      "type": 2,
@@ -569,17 +579,17 @@
        "name": "overall",
        "abbreviation": "Any",
        "type": "total",
-       "summary": "2-11"
+       "summary": "4-9"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "0-6"
+       "summary": "2-5"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "2-5"
+       "summary": "2-4"
       }
      ]
     }
@@ -587,14 +597,19 @@
   ],
   "NHL": [
    {
-    "name": "St. Louis Blues at Boston Bruins",
-    "date": "2026-12-18T00:00Z",
+    "name": "Chicago Blackhawks at Ottawa Senators",
+    "date": "2026-12-18T18:00Z",
     "season": {
      "year": 2027,
      "type": 2,
      "slug": "regular-season"
     },
-    "notes": [],
+    "notes": [
+     {
+      "type": "event",
+      "headline": "NHL Global Series"
+     }
+    ],
     "type": {
      "id": "1",
      "abbreviation": "STD"
@@ -624,19 +639,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "19-13-1"
+       "summary": "22-9-5"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "12-8-0"
+       "summary": "12-3-4"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "7-5-1"
+       "summary": "10-6-1"
       }
      ]
     }
@@ -700,7 +715,42 @@
     }
    }
   ],
-  "Champions Cup": [],
+  "Champions Cup": [
+   {
+    "name": "Glasgow Warriors vs Leicester Tigers",
+    "date": "2027-01-08T20:00Z",
+    "season": {
+     "year": 2027,
+     "type": 1,
+     "slug": "202324-european-rugby-champions-cup"
+    },
+    "notes": [],
+    "competitor0": {
+     "team": [
+      "id",
+      "uid",
+      "name",
+      "abbreviation",
+      "displayName",
+      "shortDisplayName",
+      "color",
+      "isActive",
+      "venue",
+      "links",
+      "logo",
+      "logoDark"
+     ],
+     "records": [
+      {
+       "name": "overall",
+       "abbreviation": "Total",
+       "type": "total",
+       "summary": "WTWWW"
+      }
+     ]
+    }
+   }
+  ],
   "Tournoi des 6 Nations": []
  }
 }
