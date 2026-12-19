@@ -44,7 +44,7 @@
   },
   "LaLiga": {
    "ok": true,
-   "n": 21,
+   "n": 25,
    "keys": [
     "id",
     "uid",
@@ -60,7 +60,7 @@
   },
   "Serie A": {
    "ok": true,
-   "n": 30,
+   "n": 31,
    "keys": [
     "id",
     "uid",
@@ -76,7 +76,7 @@
   },
   "Bundesliga": {
    "ok": true,
-   "n": 10,
+   "n": 15,
    "keys": [
     "id",
     "uid",
@@ -92,7 +92,7 @@
   },
   "Coupe de France": {
    "ok": true,
-   "n": 32,
+   "n": 23,
    "keys": [
     "id",
     "uid",
@@ -118,7 +118,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 171,
+   "n": 165,
    "keys": [
     "id",
     "uid",
@@ -150,7 +150,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 150,
+   "n": 155,
    "keys": [
     "id",
     "uid",
@@ -215,7 +215,7 @@
   },
   "Top 14": {
    "ok": true,
-   "n": 21,
+   "n": 22,
    "keys": [
     "id",
     "uid",
@@ -230,7 +230,7 @@
   },
   "Champions Cup": {
    "ok": true,
-   "n": 1,
+   "n": 8,
    "keys": [
     "id",
     "uid",
@@ -385,8 +385,8 @@
   ],
   "Serie A": [
    {
-    "name": "Lazio at Frosinone",
-    "date": "2026-12-18T17:30Z",
+    "name": "Parma at Sassuolo",
+    "date": "2026-12-19T14:00Z",
     "season": {
      "year": 2026,
      "type": 14240,
@@ -413,7 +413,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "8-3-4",
+       "summary": "3-3-9",
        "abbreviation": "Total"
       }
      ]
@@ -422,8 +422,8 @@
   ],
   "Bundesliga": [
    {
-    "name": "Werder Bremen at Bayern Munich",
-    "date": "2026-12-18T19:30Z",
+    "name": "Eintracht Frankfurt at Bayer Leverkusen",
+    "date": "2026-12-19T14:30Z",
     "season": {
      "year": 2026,
      "type": 14358,
@@ -450,7 +450,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "7-5-1",
+       "summary": "9-1-3",
        "abbreviation": "Total"
       }
      ]
@@ -459,8 +459,8 @@
   ],
   "Coupe de France": [
    {
-    "name": "Toulouse at Nice",
-    "date": "2026-12-18T17:00Z",
+    "name": "St-Ouen L'Aumone at Les Ulis",
+    "date": "2026-12-19T12:00Z",
     "season": {
      "year": 2026,
      "type": 14637,
@@ -480,8 +480,7 @@
       "alternateColor",
       "isActive",
       "logo",
-      "links",
-      "venue"
+      "links"
      ]
     }
    }
@@ -490,8 +489,8 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "Oklahoma City Thunder at Charlotte Hornets",
-    "date": "2026-12-19T00:00Z",
+    "name": "Portland Trail Blazers at Charlotte Hornets",
+    "date": "2026-12-19T23:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -524,12 +523,12 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "8-17"
+       "summary": "9-17"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "6-8"
+       "summary": "7-8"
       },
       {
        "name": "Road",
@@ -597,19 +596,14 @@
   ],
   "NHL": [
    {
-    "name": "Chicago Blackhawks at Ottawa Senators",
-    "date": "2026-12-18T18:00Z",
+    "name": "Boston Bruins at New Jersey Devils",
+    "date": "2026-12-19T17:00Z",
     "season": {
      "year": 2027,
      "type": 2,
      "slug": "regular-season"
     },
-    "notes": [
-     {
-      "type": "event",
-      "headline": "NHL Global Series"
-     }
-    ],
+    "notes": [],
     "type": {
      "id": "1",
      "abbreviation": "STD"
@@ -639,19 +633,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "22-9-5"
+       "summary": "26-9-0"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "12-3-4"
+       "summary": "15-4-0"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "10-6-1"
+       "summary": "11-5-0"
       }
      ]
     }
