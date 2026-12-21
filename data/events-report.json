@@ -28,7 +28,7 @@
   },
   "Premier League": {
    "ok": true,
-   "n": 45,
+   "n": 41,
    "keys": [
     "id",
     "uid",
@@ -44,7 +44,7 @@
   },
   "LaLiga": {
    "ok": true,
-   "n": 25,
+   "n": 21,
    "keys": [
     "id",
     "uid",
@@ -60,7 +60,7 @@
   },
   "Serie A": {
    "ok": true,
-   "n": 33,
+   "n": 30,
    "keys": [
     "id",
     "uid",
@@ -76,7 +76,7 @@
   },
   "Bundesliga": {
    "ok": true,
-   "n": 12,
+   "n": 9,
    "keys": [
     "id",
     "uid",
@@ -92,7 +92,7 @@
   },
   "Coupe de France": {
    "ok": true,
-   "n": 11,
+   "n": 16,
    "keys": [
     "id",
     "uid",
@@ -102,7 +102,6 @@
     "season",
     "competitions",
     "status",
-    "venue",
     "links"
    ]
   },
@@ -118,7 +117,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 169,
+   "n": 165,
    "keys": [
     "id",
     "uid",
@@ -133,7 +132,7 @@
   },
   "NFL": {
    "ok": true,
-   "n": 61,
+   "n": 49,
    "keys": [
     "id",
     "uid",
@@ -150,7 +149,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 149,
+   "n": 143,
    "keys": [
     "id",
     "uid",
@@ -170,7 +169,7 @@
   },
   "Tennis ATP": {
    "ok": true,
-   "n": 3,
+   "n": 4,
    "keys": [
     "id",
     "uid",
@@ -190,7 +189,7 @@
   },
   "Tennis WTA": {
    "ok": true,
-   "n": 4,
+   "n": 5,
    "keys": [
     "id",
     "uid",
@@ -215,7 +214,7 @@
   },
   "Top 14": {
    "ok": true,
-   "n": 16,
+   "n": 15,
    "keys": [
     "id",
     "uid",
@@ -311,8 +310,8 @@
   "Ligue Europa": [],
   "Premier League": [
    {
-    "name": "Ipswich Town at Brighton & Hove Albion",
-    "date": "2026-12-20T14:00Z",
+    "name": "Aston Villa at Chelsea",
+    "date": "2026-12-21T20:00Z",
     "season": {
      "year": 2026,
      "type": 14308,
@@ -339,7 +338,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "8-3-4",
+       "summary": "7-2-6",
        "abbreviation": "Total"
       }
      ]
@@ -348,8 +347,8 @@
   ],
   "LaLiga": [
    {
-    "name": "Málaga at Rayo Vallecano",
-    "date": "2026-12-20T13:00Z",
+    "name": "Real Betis at Athletic Club",
+    "date": "2026-12-21T20:00Z",
     "season": {
      "year": 2026,
      "type": 14357,
@@ -376,7 +375,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "5-3-8",
+       "summary": "6-6-4",
        "abbreviation": "Total"
       }
      ]
@@ -385,8 +384,8 @@
   ],
   "Serie A": [
    {
-    "name": "Bologna at Fiorentina",
-    "date": "2026-12-20T11:30Z",
+    "name": "Genoa at Cagliari",
+    "date": "2027-01-02T11:30Z",
     "season": {
      "year": 2026,
      "type": 14240,
@@ -413,7 +412,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "3-3-9",
+       "summary": "5-2-9",
        "abbreviation": "Total"
       }
      ]
@@ -422,8 +421,8 @@
   ],
   "Bundesliga": [
    {
-    "name": "VfB Stuttgart at SC Freiburg",
-    "date": "2026-12-20T14:30Z",
+    "name": "Mainz at Borussia Dortmund",
+    "date": "2027-01-08T19:30Z",
     "season": {
      "year": 2026,
      "type": 14358,
@@ -450,7 +449,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "8-3-2",
+       "summary": "9-3-2",
        "abbreviation": "Total"
       }
      ]
@@ -459,12 +458,12 @@
   ],
   "Coupe de France": [
    {
-    "name": "Marseille at Castanet",
-    "date": "2026-12-20T13:45Z",
+    "name": "Annecy at Anglet Genets",
+    "date": "2027-01-09T20:00Z",
     "season": {
      "year": 2026,
-     "type": 14637,
-     "slug": "round-of-64"
+     "type": 14636,
+     "slug": "round-of-32"
     },
     "notes": [],
     "competitor0": {
@@ -489,8 +488,8 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "Washington Wizards at Brooklyn Nets",
-    "date": "2026-12-20T20:00Z",
+    "name": "Philadelphia 76ers at Charlotte Hornets",
+    "date": "2026-12-22T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -528,12 +527,12 @@
       {
        "name": "Home",
        "type": "home",
-       "summary": "2-10"
+       "summary": "7-9"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "7-8"
+       "summary": "2-9"
       }
      ]
     }
@@ -541,8 +540,8 @@
   ],
   "NFL": [
    {
-    "name": "Miami Dolphins at Green Bay Packers",
-    "date": "2026-12-20T18:00Z",
+    "name": "New England Patriots at Kansas City Chiefs",
+    "date": "2026-12-22T01:15Z",
     "season": {
      "year": 2026,
      "type": 2,
@@ -578,17 +577,17 @@
        "name": "overall",
        "abbreviation": "Any",
        "type": "total",
-       "summary": "7-6"
+       "summary": "9-4"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "3-3"
+       "summary": "5-0"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "4-3"
+       "summary": "4-4"
       }
      ]
     }
@@ -596,19 +595,14 @@
   ],
   "NHL": [
    {
-    "name": "Chicago Blackhawks at Ottawa Senators",
-    "date": "2026-12-20T13:00Z",
+    "name": "Washington Capitals at Toronto Maple Leafs",
+    "date": "2026-12-21T19:00Z",
     "season": {
      "year": 2027,
      "type": 2,
      "slug": "regular-season"
     },
-    "notes": [
-     {
-      "type": "event",
-      "headline": "NHL Global Series"
-     }
-    ],
+    "notes": [],
     "type": {
      "id": "1",
      "abbreviation": "STD"
@@ -638,19 +632,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "22-10-5"
+       "summary": "12-19-6"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "12-4-4"
+       "summary": "6-13-2"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "10-6-1"
+       "summary": "6-6-4"
       }
      ]
     }
@@ -669,10 +663,10 @@
   ],
   "Tennis WTA": [
    {
-    "name": "Open BLS de Limoges",
-    "date": "2026-12-13T05:00Z",
+    "name": "Brisbane International presented by ANZ",
+    "date": "2027-01-03T05:00Z",
     "season": {
-     "year": 2026,
+     "year": 2027,
      "type": 2
     }
    }
@@ -680,8 +674,8 @@
   "Formule 1": [],
   "Top 14": [
    {
-    "name": "Bordeaux Begles vs Pau",
-    "date": "2026-12-20T20:05Z",
+    "name": "Pau vs Clermont Auvergne",
+    "date": "2026-12-27T13:00Z",
     "season": {
      "year": 2027,
      "type": 1,
