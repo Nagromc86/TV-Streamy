@@ -28,7 +28,7 @@
   },
   "Premier League": {
    "ok": true,
-   "n": 41,
+   "n": 40,
    "keys": [
     "id",
     "uid",
@@ -44,7 +44,7 @@
   },
   "LaLiga": {
    "ok": true,
-   "n": 21,
+   "n": 20,
    "keys": [
     "id",
     "uid",
@@ -76,7 +76,7 @@
   },
   "Bundesliga": {
    "ok": true,
-   "n": 9,
+   "n": 13,
    "keys": [
     "id",
     "uid",
@@ -117,7 +117,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 165,
+   "n": 163,
    "keys": [
     "id",
     "uid",
@@ -132,7 +132,7 @@
   },
   "NFL": {
    "ok": true,
-   "n": 49,
+   "n": 48,
    "keys": [
     "id",
     "uid",
@@ -149,7 +149,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 143,
+   "n": 148,
    "keys": [
     "id",
     "uid",
@@ -310,8 +310,8 @@
   "Ligue Europa": [],
   "Premier League": [
    {
-    "name": "Aston Villa at Chelsea",
-    "date": "2026-12-21T20:00Z",
+    "name": "Leeds United at Aston Villa",
+    "date": "2026-12-26T12:30Z",
     "season": {
      "year": 2026,
      "type": 14308,
@@ -338,7 +338,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "7-2-6",
+       "summary": "6-7-3",
        "abbreviation": "Total"
       }
      ]
@@ -347,8 +347,8 @@
   ],
   "LaLiga": [
    {
-    "name": "Real Betis at Athletic Club",
-    "date": "2026-12-21T20:00Z",
+    "name": "Atlético Madrid at Rayo Vallecano",
+    "date": "2027-01-02T13:00Z",
     "season": {
      "year": 2026,
      "type": 14357,
@@ -375,7 +375,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "6-6-4",
+       "summary": "6-3-8",
        "abbreviation": "Total"
       }
      ]
@@ -458,8 +458,8 @@
   ],
   "Coupe de France": [
    {
-    "name": "Annecy at Anglet Genets",
-    "date": "2027-01-09T20:00Z",
+    "name": "Lyon at US Marseille Endoume",
+    "date": "2027-01-08T20:00Z",
     "season": {
      "year": 2026,
      "type": 14636,
@@ -488,8 +488,8 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "Philadelphia 76ers at Charlotte Hornets",
-    "date": "2026-12-22T00:00Z",
+    "name": "Toronto Raptors at Washington Wizards",
+    "date": "2026-12-23T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -522,17 +522,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "9-18"
+       "summary": "10-19"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "7-9"
+       "summary": "5-8"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "2-9"
+       "summary": "5-11"
       }
      ]
     }
@@ -540,8 +540,8 @@
   ],
   "NFL": [
    {
-    "name": "New England Patriots at Kansas City Chiefs",
-    "date": "2026-12-22T01:15Z",
+    "name": "Houston Texans at Philadelphia Eagles",
+    "date": "2026-12-25T01:15Z",
     "season": {
      "year": 2026,
      "type": 2,
@@ -577,17 +577,17 @@
        "name": "overall",
        "abbreviation": "Any",
        "type": "total",
-       "summary": "9-4"
+       "summary": "4-10"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "5-0"
+       "summary": "2-6"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "4-4"
+       "summary": "2-4"
       }
      ]
     }
@@ -595,8 +595,8 @@
   ],
   "NHL": [
    {
-    "name": "Washington Capitals at Toronto Maple Leafs",
-    "date": "2026-12-21T19:00Z",
+    "name": "St. Louis Blues at Tampa Bay Lightning",
+    "date": "2026-12-23T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -632,19 +632,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "12-19-6"
+       "summary": "20-12-4"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "6-13-2"
+       "summary": "11-5-2"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "6-6-4"
+       "summary": "9-7-2"
       }
      ]
     }
