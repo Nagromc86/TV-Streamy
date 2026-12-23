@@ -754,7 +754,8 @@ public class PlayerPlugin extends Plugin {
                 try {
                     String m = DlnaHelper.mimeFor(dev, mime);
                     // the phone relays the stream to the TV (redirections, https, picky TVs); direct address if it cannot
-                    String viaPhone = call.getBoolean("direct", false) ? null : SubServer.relay(getContext(), url, m, live, ua, android.net.Uri.parse(dev.control).getHost());
+                    // (a downloaded file is always sent by the phone: the TV cannot reach it otherwise)
+                    String viaPhone = call.getBoolean("direct", false) && !LocalFile.is(url) ? null : SubServer.relay(getContext(), url, m, live, ua, android.net.Uri.parse(dev.control).getHost());
                     DlnaHelper.play(dev, viaPhone != null ? viaPhone : url, title, m, live ? 0 : startMs, subsOn ? srtFinal : null, live);
                     dlnaActive = dev;
                     castFg(true, title, "Diffusion sur " + dev.name);

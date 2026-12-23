@@ -115,14 +115,14 @@ function start(s){
   if(!s.kind){show('wait');$('meta').hidden=true;return}
   show(null);v.hidden=false;$('spin').hidden=false;
   $('title').textContent=s.title||'';$('sub').innerHTML='';
-  if(s.kind!=='file'){var l=document.createElement('span');l.className='live';l.innerHTML='<i></i>EN DIRECT';$('sub').appendChild(l);if(s.sub)$('sub').appendChild(document.createTextNode(' · '+s.sub))}else $('sub').textContent=s.sub||'';
+  if(s.kind!=='file'){var l=document.createElement('span');l.className='live';l.innerHTML='<i></i>EN DIRECT';$('sub').appendChild(l);if(s.sub)$('sub').appendChild(document.createTextNode(' · '+s.sub))}else $('sub').textContent=(s.local?'Depuis le téléphone (téléchargé)'+(s.sub?' · ':''):'')+(s.sub||'');
   $('img').hidden=!s.image;if(s.image)$('img').src=s.image;$('meta').hidden=false;
   document.title=(s.title||'TV Streamy')+' · TV Streamy';
   var g='&g='+s.gen;
   if(s.kind==='ts'){
     var mp=window.mpegts,ok=mp&&mp.getFeatureList&&mp.getFeatureList().mseLivePlayback;
     if(ok){
-      player=mp.createPlayer({type:'mpegts',isLive:true,url:location.origin+q('/live.ts')+g},{enableWorker:false,liveBufferLatencyChasing:true,liveBufferLatencyMaxLatency:6,liveBufferLatencyMinRemain:1.5,lazyLoad:false,enableStashBuffer:true,stashInitialSize:384*1024});
+      player=mp.createPlayer({type:'mpegts',isLive:true,url:location.origin+q('/live.ts')+g},{enableWorker:false,liveBufferLatencyChasing:false,liveSync:true,liveSyncMaxLatency:25,liveSyncTargetLatency:10,liveSyncPlaybackRate:1.1,lazyLoad:false,enableStashBuffer:true,stashInitialSize:1024*1024,autoCleanupSourceBuffer:true,autoCleanupMaxBackwardDuration:60,autoCleanupMinBackwardDuration:30});
       player.attachMediaElement(v);player.load();
       player.on(mp.Events.ERROR,function(){retry(s)});
       go();
@@ -138,7 +138,7 @@ function start(s){
 }
 function hls(src){
   if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=src;go();return}
-  if(window.Hls&&Hls.isSupported()){player=new Hls({lowLatencyMode:false,backBufferLength:30});player.loadSource(src);player.attachMedia(v);
+  if(window.Hls&&Hls.isSupported()){player=new Hls({lowLatencyMode:false,backBufferLength:30,maxBufferLength:60,maxMaxBufferLength:120,liveSyncDurationCount:5,liveMaxLatencyDurationCount:12,fragLoadingMaxRetry:6,manifestLoadingMaxRetry:6,levelLoadingMaxRetry:6});player.loadSource(src);player.attachMedia(v);
     player.on(Hls.Events.ERROR,function(ev,d){if(d&&d.fatal)retry(cur)});go();return}
   fail('Ce navigateur ne lit pas les chaînes dans ce format. Le lecteur gratuit VLC, lui, la lit directement.');
 }

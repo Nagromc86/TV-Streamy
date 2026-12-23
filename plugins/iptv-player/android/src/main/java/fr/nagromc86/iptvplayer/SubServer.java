@@ -141,6 +141,13 @@ class SubServer {
     private static void relayTo(Socket s, String method, String range, OutputStream o) throws IOException {
         relayHits++;
         String target = relayUrl;
+        if (LocalFile.is(target)) {
+            // downloaded on the phone: the TV reads the file itself, nothing goes through the provider
+            s.setSoTimeout(0);
+            LocalFile.serve(o, target, range, relayMime, method,
+                    "transferMode.dlna.org: Streaming\r\ncontentFeatures.dlna.org: " + dlnaFeatures(false) + "\r\n");
+            return;
+        }
         java.net.HttpURLConnection c = null;
         // providers often allow one connection per account: the TV's previous request (probe, earlier position) is
         // closed before asking for the new one

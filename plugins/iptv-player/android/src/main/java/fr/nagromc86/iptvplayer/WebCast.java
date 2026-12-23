@@ -133,6 +133,7 @@ final class WebCast {
         viewers.clear();
         gen++;
         stopHub();
+        locks(true);
     }
 
     static synchronized void stopMedia() {
@@ -145,6 +146,53 @@ final class WebCast {
         paused = false;
         gen++;
         stopHub();
+        locks(false);
+    }
+
+    private static android.os.PowerManager.WakeLock wake;
+    private static android.net.wifi.WifiManager.WifiLock wifi;
+    private static android.net.wifi.WifiManager.WifiLock wifiFast;
+
+    /**
+     * While something plays, the phone keeps its Wi-Fi at full speed and its processor awake, also with the screen
+     * off: without this Android puts the Wi-Fi in power saving after a few seconds and the browser's video stutters.
+     */
+    private static void locks(boolean on) {
+        try {
+            if (on && app != null) {
+                if (wake == null) {
+                    android.os.PowerManager pm = (android.os.PowerManager) app.getSystemService(Context.POWER_SERVICE);
+                    wake = pm.newWakeLock(android.os.PowerManager.PARTIAL_WAKE_LOCK, "tvstreamy:webcast");
+                    wake.setReferenceCounted(false);
+                }
+                wake.acquire(6 * 3600 * 1000L);
+                android.net.wifi.WifiManager wm = (android.net.wifi.WifiManager) app.getSystemService(Context.WIFI_SERVICE);
+                if (wifi == null) {
+                    wifi = wm.createWifiLock(android.net.wifi.WifiManager.WIFI_MODE_FULL_HIGH_PERF, "tvstreamy:webcast");
+                    wifi.setReferenceCounted(false);
+                }
+                wifi.acquire();
+                if (android.os.Build.VERSION.SDK_INT >= 29) {
+                    if (wifiFast == null) {
+                        wifiFast = wm.createWifiLock(android.net.wifi.WifiManager.WIFI_MODE_FULL_LOW_LATENCY, "tvstreamy:webcast-ll");
+                        wifiFast.setReferenceCounted(false);
+                    }
+                    wifiFast.acquire();
+                }
+            } else {
+                if (wake != null && wake.isHeld()) {
+                    wake.release();
+                }
+                if (wifi != null && wifi.isHeld()) {
+                    wifi.release();
+                }
+                if (wifiFast != null && wifiFast.isHeld()) {
+                    wifiFast.release();
+                }
+            }
+        } catch (Exception ignored) {
+            // locks are a comfort, not a requirement
+        }
     }
 
     static void control(String action, long ms) {
@@ -193,6 +241,13 @@ final class WebCast {
     private static void handle(Socket s) {
         try {
             s.setSoTimeout(30000);
+            try {
+                // a big send window: the Wi-Fi's short hiccups are absorbed instead of stalling the video
+                s.setSendBufferSize(1 << 20);
+                s.setTcpNoDelay(true);
+            } catch (IOException ignored) {
+                // system default
+            }
             InputStream in = s.getInputStream();
             String line = readLine(in);
             if (line == null) {
@@ -249,7 +304,12 @@ final class WebCast {
             } else if (path.equals("/seg")) {
                 proxy(o, q.get("u"), null, null, method);
             } else if (path.equals("/file")) {
-                proxy(o, url, range, mime, method);
+                if (LocalFile.is(url)) {
+                    s.setSoTimeout(0);
+                    LocalFile.serve(o, url, range, mime, method, "Cache-Control: no-store\r\n");
+                } else {
+                    proxy(o, url, range, mime, method);
+                }
             } else {
                 simple(o, 404, "text/plain", "");
             }
@@ -302,7 +362,7 @@ final class WebCast {
         return "{\"gen\":" + gen + ",\"kind\":" + json(kind) + ",\"title\":" + json(title) + ",\"sub\":" + json(sub)
                 + ",\"image\":" + json(image) + ",\"mime\":" + json(mime) + ",\"startMs\":" + startMs
                 + ",\"alt\":" + (!alt.isEmpty() && "m3u8".equals(ext(alt))) + ",\"paused\":" + paused
-                + ",\"seekSeq\":" + seekSeq + ",\"seekMs\":" + seekMs + "}";
+                + ",\"seekSeq\":" + seekSeq + ",\"seekMs\":" + seekMs + ",\"local\":" + LocalFile.is(url) + "}";
     }
 
     private static void report(Map<String, String> q) {
@@ -421,7 +481,7 @@ final class WebCast {
                 return;
             }
             try (InputStream in = c.getInputStream()) {
-                byte[] buf = new byte[65536];
+                byte[] buf = new byte[256 * 1024];
                 int n;
                 while ((n = in.read(buf)) > 0) {
                     o.write(buf, 0, n);
@@ -524,7 +584,7 @@ final class WebCast {
             return;
         }
         Hub h = hub();
-        LinkedBlockingQueue<byte[]> q = new LinkedBlockingQueue<>(300);
+        Out q = new Out();
         h.outs.add(q);
         try {
             head(o, 200, "video/mp2t", -1, null);
@@ -532,7 +592,7 @@ final class WebCast {
             while (true) {
                 byte[] b;
                 try {
-                    b = q.poll(25, TimeUnit.SECONDS);
+                    b = q.poll(25);
                 } catch (InterruptedException e) {
                     break;
                 }
@@ -540,7 +600,9 @@ final class WebCast {
                     break;
                 }
                 o.write(b);
-                o.flush();
+                if (q.isEmpty()) {
+                    o.flush();
+                }
             }
         } finally {
             h.outs.remove(q);
@@ -548,10 +610,46 @@ final class WebCast {
         }
     }
 
+    /**
+     * What is waiting for one browser. Counted in bytes, not in pieces: up to 24 MB (about 30 s to a minute of an HD
+     * channel) so that a Wi-Fi hiccup is caught up afterwards instead of cutting the browser off.
+     */
+    static final class Out {
+        static final long MAX = 24L * 1024 * 1024;
+        private final LinkedBlockingQueue<byte[]> q = new LinkedBlockingQueue<>();
+        private final java.util.concurrent.atomic.AtomicLong bytes = new java.util.concurrent.atomic.AtomicLong();
+
+        boolean offer(byte[] b) {
+            if (b != END && bytes.get() + b.length > MAX) {
+                return false;
+            }
+            bytes.addAndGet(b.length);
+            return q.offer(b);
+        }
+
+        byte[] poll(int seconds) throws InterruptedException {
+            byte[] b = q.poll(seconds, TimeUnit.SECONDS);
+            if (b != null) {
+                bytes.addAndGet(-b.length);
+            }
+            return b;
+        }
+
+        boolean isEmpty() {
+            return q.isEmpty();
+        }
+
+        void end() {
+            q.clear();
+            bytes.set(0);
+            q.offer(END);
+        }
+    }
+
     static final class Hub implements Runnable {
         final String src;
         final int gen;
-        final List<LinkedBlockingQueue<byte[]>> outs = new CopyOnWriteArrayList<>();
+        final List<Out> outs = new CopyOnWriteArrayList<>();
         volatile boolean stopped;
         volatile long lastClient = System.currentTimeMillis();
         private volatile HttpURLConnection conn;
@@ -571,16 +669,16 @@ final class WebCast {
                     // already closed
                 }
             }
-            for (LinkedBlockingQueue<byte[]> q : outs) {
-                q.clear();
-                q.offer(END);
+            for (Out q : outs) {
+                q.end();
             }
         }
 
         @Override
         public void run() {
             int fails = 0;
-            byte[] buf = new byte[188 * 174];
+            byte[] buf = new byte[188 * 1400];
+            long lastPush = System.currentTimeMillis();
             while (!stopped && fails < 8) {
                 try {
                     HttpURLConnection c = open(src, null);
@@ -610,15 +708,18 @@ final class WebCast {
                             synced = true;
                         }
                         int whole = ((have - startAt) / 188) * 188;
-                        if (whole > 0) {
+                        // pieces of at least 32 KB (or every 120 ms): fewer, bigger writes on the Wi-Fi
+                        boolean push = whole >= 188 * 175 || (whole > 0 && System.currentTimeMillis() - lastPush > 120)
+                                || buf.length - have < 188 * 8;
+                        if (whole > 0 && push) {
+                            lastPush = System.currentTimeMillis();
                             byte[] chunk = new byte[whole];
                             System.arraycopy(buf, startAt, chunk, 0, whole);
-                            for (LinkedBlockingQueue<byte[]> q : outs) {
+                            for (Out q : outs) {
                                 if (!q.offer(chunk)) {
-                                    // this browser is too slow: it reconnects and starts again from now
+                                    // this browser is far behind: it reconnects and starts again from now
                                     outs.remove(q);
-                                    q.clear();
-                                    q.offer(END);
+                                    q.end();
                                 }
                             }
                             int rest = have - startAt - whole;
@@ -649,8 +750,8 @@ final class WebCast {
                 }
             }
             stopped = true;
-            for (LinkedBlockingQueue<byte[]> q : outs) {
-                q.offer(END);
+            for (Out q : outs) {
+                q.end();
             }
         }
     }
