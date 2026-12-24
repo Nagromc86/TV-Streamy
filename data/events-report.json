@@ -76,7 +76,7 @@
   },
   "Bundesliga": {
    "ok": true,
-   "n": 17,
+   "n": 18,
    "keys": [
     "id",
     "uid",
@@ -118,7 +118,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 167,
+   "n": 161,
    "keys": [
     "id",
     "uid",
@@ -150,7 +150,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 142,
+   "n": 153,
    "keys": [
     "id",
     "uid",
@@ -490,8 +490,8 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "Detroit Pistons at Atlanta Hawks",
-    "date": "2026-12-24T00:00Z",
+    "name": "San Antonio Spurs at New York Knicks",
+    "date": "2026-12-25T17:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -524,17 +524,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "17-11"
+       "summary": "15-15"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "7-6"
+       "summary": "7-7"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "10-5"
+       "summary": "8-8"
       }
      ]
     }
