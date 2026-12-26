@@ -2,7 +2,7 @@
  "report": {
   "Ligue 1": {
    "ok": true,
-   "n": 10,
+   "n": 15,
    "keys": [
     "id",
     "uid",
@@ -28,7 +28,7 @@
   },
   "Premier League": {
    "ok": true,
-   "n": 40,
+   "n": 47,
    "keys": [
     "id",
     "uid",
@@ -60,7 +60,7 @@
   },
   "Serie A": {
    "ok": true,
-   "n": 32,
+   "n": 35,
    "keys": [
     "id",
     "uid",
@@ -76,7 +76,7 @@
   },
   "Bundesliga": {
    "ok": true,
-   "n": 19,
+   "n": 25,
    "keys": [
     "id",
     "uid",
@@ -118,7 +118,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 169,
+   "n": 170,
    "keys": [
     "id",
     "uid",
@@ -133,7 +133,7 @@
   },
   "NFL": {
    "ok": true,
-   "n": 47,
+   "n": 46,
    "keys": [
     "id",
     "uid",
@@ -150,7 +150,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 157,
+   "n": 171,
    "keys": [
     "id",
     "uid",
@@ -165,8 +165,19 @@
   },
   "UFC": {
    "ok": true,
-   "n": 0,
-   "keys": []
+   "n": 1,
+   "keys": [
+    "id",
+    "uid",
+    "date",
+    "name",
+    "shortName",
+    "season",
+    "competitions",
+    "links",
+    "venues",
+    "status"
+   ]
   },
   "Tennis ATP": {
    "ok": true,
@@ -230,7 +241,7 @@
   },
   "Champions Cup": {
    "ok": true,
-   "n": 14,
+   "n": 22,
    "keys": [
     "id",
     "uid",
@@ -490,8 +501,8 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "San Antonio Spurs at New York Knicks",
-    "date": "2026-12-25T17:00Z",
+    "name": "Portland Trail Blazers at Washington Wizards",
+    "date": "2026-12-26T18:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -524,17 +535,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "15-15"
+       "summary": "11-20"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "7-7"
+       "summary": "6-9"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "8-8"
+       "summary": "5-11"
       }
      ]
     }
@@ -542,8 +553,8 @@
   ],
   "NFL": [
    {
-    "name": "Green Bay Packers at Chicago Bears",
-    "date": "2026-12-25T18:00Z",
+    "name": "Cincinnati Bengals at Indianapolis Colts",
+    "date": "2026-12-26T21:30Z",
     "season": {
      "year": 2026,
      "type": 2,
@@ -579,17 +590,17 @@
        "name": "overall",
        "abbreviation": "Any",
        "type": "total",
-       "summary": "11-3"
+       "summary": "4-10"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "6-1"
+       "summary": "2-4"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "5-2"
+       "summary": "2-6"
       }
      ]
     }
@@ -652,7 +663,32 @@
     }
    }
   ],
-  "UFC": [],
+  "UFC": [
+   {
+    "name": "UFC Fight Night: Rodriguez vs. Garcia",
+    "date": "2027-01-16T22:00Z",
+    "season": {
+     "year": 2027,
+     "type": 2,
+     "slug": "regular-season"
+    },
+    "type": {
+     "id": "970",
+     "abbreviation": "Bantamweight"
+    },
+    "competitor0": {
+     "team": [],
+     "records": [
+      {
+       "name": "overall",
+       "abbreviation": "TOT",
+       "type": "total",
+       "summary": "11-5-0"
+      }
+     ]
+    }
+   }
+  ],
   "Tennis ATP": [
    {
     "name": "Brisbane International presented by ANZ",
