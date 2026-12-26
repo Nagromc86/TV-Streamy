@@ -1,0 +1,127 @@
+{
+ "week": "2026-12-20",
+ "films": [
+  {
+   "rank": 1,
+   "title": "Proxies",
+   "season": "N/A",
+   "weeks": 2
+  },
+  {
+   "rank": 2,
+   "title": "Bad Day",
+   "season": "N/A",
+   "weeks": 2
+  },
+  {
+   "rank": 3,
+   "title": "Give Me Some Sugah",
+   "season": "N/A",
+   "weeks": 1
+  },
+  {
+   "rank": 4,
+   "title": "Les blagues de Toto",
+   "season": "N/A",
+   "weeks": 1
+  },
+  {
+   "rank": 5,
+   "title": "Frostbite",
+   "season": "N/A",
+   "weeks": 2
+  },
+  {
+   "rank": 6,
+   "title": "Les blagues de Toto 2 - Classe verte",
+   "season": "N/A",
+   "weeks": 1
+  },
+  {
+   "rank": 7,
+   "title": "Permafrost",
+   "season": "N/A",
+   "weeks": 1
+  },
+  {
+   "rank": 8,
+   "title": "Sweet Sixty",
+   "season": "N/A",
+   "weeks": 1
+  },
+  {
+   "rank": 9,
+   "title": "Dr. Seuss' The Grinch",
+   "season": "N/A",
+   "weeks": 25
+  },
+  {
+   "rank": 10,
+   "title": "Dune: Part Two",
+   "season": "N/A",
+   "weeks": 1
+  }
+ ],
+ "tv": [
+  {
+   "rank": 1,
+   "title": "François Damiens' Hidden Camera Pranks",
+   "season": "François Damiens' Hidden Camera Pranks: Season 1",
+   "weeks": 1
+  },
+  {
+   "rank": 2,
+   "title": "The Cage",
+   "season": "The Cage: Season 2",
+   "weeks": 1
+  },
+  {
+   "rank": 3,
+   "title": "The Murder of JonBenét Ramsey",
+   "season": "The Murder of JonBenét Ramsey: Limited Series",
+   "weeks": 2
+  },
+  {
+   "rank": 4,
+   "title": "Grifters",
+   "season": "Grifters: Season 1",
+   "weeks": 1
+  },
+  {
+   "rank": 5,
+   "title": "Trinity",
+   "season": "Trinity: Season 1",
+   "weeks": 3
+  },
+  {
+   "rank": 6,
+   "title": "From",
+   "season": "From: Season 1",
+   "weeks": 4
+  },
+  {
+   "rank": 7,
+   "title": "From",
+   "season": "From: Season 2",
+   "weeks": 4
+  },
+  {
+   "rank": 8,
+   "title": "From",
+   "season": "From: Season 3",
+   "weeks": 3
+  },
+  {
+   "rank": 9,
+   "title": "Pride and Prejudice",
+   "season": "Pride and Prejudice: Limited Series",
+   "weeks": 3
+  },
+  {
+   "rank": 10,
+   "title": "The Hunting Wives",
+   "season": "The Hunting Wives: Season 1",
+   "weeks": 3
+  }
+ ]
+}
