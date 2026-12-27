@@ -2,7 +2,7 @@
  "report": {
   "Ligue 1": {
    "ok": true,
-   "n": 15,
+   "n": 18,
    "keys": [
     "id",
     "uid",
@@ -28,7 +28,7 @@
   },
   "Premier League": {
    "ok": true,
-   "n": 47,
+   "n": 42,
    "keys": [
     "id",
     "uid",
@@ -44,7 +44,7 @@
   },
   "LaLiga": {
    "ok": true,
-   "n": 20,
+   "n": 30,
    "keys": [
     "id",
     "uid",
@@ -60,7 +60,7 @@
   },
   "Serie A": {
    "ok": true,
-   "n": 35,
+   "n": 39,
    "keys": [
     "id",
     "uid",
@@ -76,7 +76,7 @@
   },
   "Bundesliga": {
    "ok": true,
-   "n": 25,
+   "n": 27,
    "keys": [
     "id",
     "uid",
@@ -133,7 +133,7 @@
   },
   "NFL": {
    "ok": true,
-   "n": 46,
+   "n": 47,
    "keys": [
     "id",
     "uid",
@@ -150,7 +150,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 171,
+   "n": 164,
    "keys": [
     "id",
     "uid",
@@ -181,7 +181,7 @@
   },
   "Tennis ATP": {
    "ok": true,
-   "n": 4,
+   "n": 5,
    "keys": [
     "id",
     "uid",
@@ -201,7 +201,7 @@
   },
   "Tennis WTA": {
    "ok": true,
-   "n": 5,
+   "n": 6,
    "keys": [
     "id",
     "uid",
@@ -241,7 +241,7 @@
   },
   "Champions Cup": {
    "ok": true,
-   "n": 22,
+   "n": 24,
    "keys": [
     "id",
     "uid",
@@ -322,8 +322,8 @@
   "Ligue Europa": [],
   "Premier League": [
    {
-    "name": "Leeds United at Aston Villa",
-    "date": "2026-12-26T12:30Z",
+    "name": "Chelsea at Coventry City",
+    "date": "2026-12-27T14:00Z",
     "season": {
      "year": 2026,
      "type": 14308,
@@ -350,7 +350,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "6-7-3",
+       "summary": "5-1-10",
        "abbreviation": "Total"
       }
      ]
@@ -501,8 +501,8 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "Portland Trail Blazers at Washington Wizards",
-    "date": "2026-12-26T18:00Z",
+    "name": "Oklahoma City Thunder at Houston Rockets",
+    "date": "2026-12-27T20:30Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -535,17 +535,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "11-20"
+       "summary": "22-8"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "6-9"
+       "summary": "14-2"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "5-11"
+       "summary": "8-6"
       }
      ]
     }
@@ -553,8 +553,8 @@
   ],
   "NFL": [
    {
-    "name": "Cincinnati Bengals at Indianapolis Colts",
-    "date": "2026-12-26T21:30Z",
+    "name": "Tampa Bay Buccaneers at Atlanta Falcons",
+    "date": "2026-12-27T18:00Z",
     "season": {
      "year": 2026,
      "type": 2,
@@ -595,12 +595,12 @@
       {
        "name": "Home",
        "type": "home",
-       "summary": "2-4"
+       "summary": "1-6"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "2-6"
+       "summary": "3-4"
       }
      ]
     }
@@ -608,8 +608,8 @@
   ],
   "NHL": [
    {
-    "name": "Tampa Bay Lightning at Florida Panthers",
-    "date": "2026-12-26T23:00Z",
+    "name": "Philadelphia Flyers at Chicago Blackhawks",
+    "date": "2026-12-27T20:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -645,19 +645,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "21-11-5"
+       "summary": "13-21-2"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "10-5-0"
+       "summary": "8-9-1"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "11-6-5"
+       "summary": "5-12-1"
       }
      ]
     }
@@ -673,8 +673,8 @@
      "slug": "regular-season"
     },
     "type": {
-     "id": "970",
-     "abbreviation": "Bantamweight"
+     "id": "972",
+     "abbreviation": "Middleweight"
     },
     "competitor0": {
      "team": [],
@@ -683,7 +683,7 @@
        "name": "overall",
        "abbreviation": "TOT",
        "type": "total",
-       "summary": "11-5-0"
+       "summary": "8-2-0"
       }
      ]
     }
