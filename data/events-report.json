@@ -28,7 +28,7 @@
   },
   "Premier League": {
    "ok": true,
-   "n": 42,
+   "n": 40,
    "keys": [
     "id",
     "uid",
@@ -60,7 +60,7 @@
   },
   "Serie A": {
    "ok": true,
-   "n": 39,
+   "n": 40,
    "keys": [
     "id",
     "uid",
@@ -118,7 +118,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 170,
+   "n": 165,
    "keys": [
     "id",
     "uid",
@@ -133,7 +133,7 @@
   },
   "NFL": {
    "ok": true,
-   "n": 47,
+   "n": 39,
    "keys": [
     "id",
     "uid",
@@ -150,7 +150,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 164,
+   "n": 167,
    "keys": [
     "id",
     "uid",
@@ -226,7 +226,7 @@
   },
   "Top 14": {
    "ok": true,
-   "n": 15,
+   "n": 8,
    "keys": [
     "id",
     "uid",
@@ -322,8 +322,8 @@
   "Ligue Europa": [],
   "Premier League": [
    {
-    "name": "Chelsea at Coventry City",
-    "date": "2026-12-27T14:00Z",
+    "name": "Leeds United at Hull City",
+    "date": "2026-12-29T19:30Z",
     "season": {
      "year": 2026,
      "type": 14308,
@@ -350,7 +350,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "5-1-10",
+       "summary": "6-7-4",
        "abbreviation": "Total"
       }
      ]
@@ -501,8 +501,8 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "Oklahoma City Thunder at Houston Rockets",
-    "date": "2026-12-27T20:30Z",
+    "name": "New Orleans Pelicans at Toronto Raptors",
+    "date": "2026-12-29T00:30Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -535,17 +535,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "22-8"
+       "summary": "12-19"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "14-2"
+       "summary": "7-8"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "8-6"
+       "summary": "5-11"
       }
      ]
     }
@@ -553,8 +553,8 @@
   ],
   "NFL": [
    {
-    "name": "Tampa Bay Buccaneers at Atlanta Falcons",
-    "date": "2026-12-27T18:00Z",
+    "name": "New York Giants at Detroit Lions",
+    "date": "2026-12-29T01:15Z",
     "season": {
      "year": 2026,
      "type": 2,
@@ -590,17 +590,17 @@
        "name": "overall",
        "abbreviation": "Any",
        "type": "total",
-       "summary": "4-10"
+       "summary": "11-3"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "1-6"
+       "summary": "7-1"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "3-4"
+       "summary": "4-2"
       }
      ]
     }
@@ -608,8 +608,8 @@
   ],
   "NHL": [
    {
-    "name": "Philadelphia Flyers at Chicago Blackhawks",
-    "date": "2026-12-27T20:00Z",
+    "name": "Vegas Golden Knights at Minnesota Wild",
+    "date": "2026-12-28T19:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -645,19 +645,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "13-21-2"
+       "summary": "24-9-7"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "8-9-1"
+       "summary": "10-4-4"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "5-12-1"
+       "summary": "14-5-3"
       }
      ]
     }
@@ -712,8 +712,8 @@
   "Formule 1": [],
   "Top 14": [
    {
-    "name": "Pau vs Clermont Auvergne",
-    "date": "2026-12-27T13:00Z",
+    "name": "La Rochelle vs Pau",
+    "date": "2027-01-02T13:30Z",
     "season": {
      "year": 2027,
      "type": 1,
@@ -740,7 +740,7 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "WLWLW"
+       "summary": "LLWLW"
       }
      ]
     }
@@ -776,7 +776,7 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "LWTWW"
+       "summary": "WLWTW"
       }
      ]
     }
