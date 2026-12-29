@@ -18,8 +18,19 @@
   },
   "Ligue des champions": {
    "ok": true,
-   "n": 0,
-   "keys": []
+   "n": 9,
+   "keys": [
+    "id",
+    "uid",
+    "date",
+    "name",
+    "shortName",
+    "season",
+    "competitions",
+    "status",
+    "venue",
+    "links"
+   ]
   },
   "Ligue Europa": {
    "ok": true,
@@ -118,7 +129,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 165,
+   "n": 168,
    "keys": [
     "id",
     "uid",
@@ -133,7 +144,7 @@
   },
   "NFL": {
    "ok": true,
-   "n": 39,
+   "n": 38,
    "keys": [
     "id",
     "uid",
@@ -150,7 +161,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 167,
+   "n": 166,
    "keys": [
     "id",
     "uid",
@@ -318,7 +329,43 @@
     }
    }
   ],
-  "Ligue des champions": [],
+  "Ligue des champions": [
+   {
+    "name": "Atlético Madrid at Bodo/Glimt",
+    "date": "2027-01-19T17:45Z",
+    "season": {
+     "year": 2026,
+     "type": 14534,
+     "slug": "league-phase"
+    },
+    "notes": [],
+    "competitor0": {
+     "team": [
+      "id",
+      "uid",
+      "abbreviation",
+      "displayName",
+      "shortDisplayName",
+      "name",
+      "location",
+      "color",
+      "alternateColor",
+      "isActive",
+      "logo",
+      "links",
+      "venue"
+     ],
+     "records": [
+      {
+       "name": "All Splits",
+       "type": "total",
+       "summary": "2-1-3",
+       "abbreviation": "Total"
+      }
+     ]
+    }
+   }
+  ],
   "Ligue Europa": [],
   "Premier League": [
    {
@@ -501,8 +548,8 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "New Orleans Pelicans at Toronto Raptors",
-    "date": "2026-12-29T00:30Z",
+    "name": "Chicago Bulls at Atlanta Hawks",
+    "date": "2026-12-30T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -535,17 +582,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "12-19"
+       "summary": "18-13"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "7-8"
+       "summary": "8-7"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "5-11"
+       "summary": "10-6"
       }
      ]
     }
@@ -553,8 +600,8 @@
   ],
   "NFL": [
    {
-    "name": "New York Giants at Detroit Lions",
-    "date": "2026-12-29T01:15Z",
+    "name": "Baltimore Ravens at Cincinnati Bengals",
+    "date": "2027-01-01T01:15Z",
     "season": {
      "year": 2026,
      "type": 2,
@@ -590,17 +637,17 @@
        "name": "overall",
        "abbreviation": "Any",
        "type": "total",
-       "summary": "11-3"
+       "summary": "10-5"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "7-1"
+       "summary": "5-1"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "4-2"
+       "summary": "5-4"
       }
      ]
     }
@@ -608,8 +655,8 @@
   ],
   "NHL": [
    {
-    "name": "Vegas Golden Knights at Minnesota Wild",
-    "date": "2026-12-28T19:00Z",
+    "name": "Columbus Blue Jackets at Montreal Canadiens",
+    "date": "2026-12-30T00:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -645,19 +692,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "24-9-7"
+       "summary": "20-12-8"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "10-4-4"
+       "summary": "9-8-4"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "14-5-3"
+       "summary": "11-4-4"
       }
      ]
     }
