@@ -34,12 +34,23 @@
   },
   "Ligue Europa": {
    "ok": true,
-   "n": 0,
-   "keys": []
+   "n": 18,
+   "keys": [
+    "id",
+    "uid",
+    "date",
+    "name",
+    "shortName",
+    "season",
+    "competitions",
+    "status",
+    "venue",
+    "links"
+   ]
   },
   "Premier League": {
    "ok": true,
-   "n": 37,
+   "n": 30,
    "keys": [
     "id",
     "uid",
@@ -129,7 +140,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 169,
+   "n": 167,
    "keys": [
     "id",
     "uid",
@@ -161,7 +172,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 161,
+   "n": 166,
    "keys": [
     "id",
     "uid",
@@ -366,11 +377,46 @@
     }
    }
   ],
-  "Ligue Europa": [],
+  "Ligue Europa": [
+   {
+    "name": "NK Celje at Ararat-Armenia",
+    "date": "2027-01-21T17:45Z",
+    "season": {
+     "year": 2026,
+     "type": 14540,
+     "slug": "league-phase"
+    },
+    "notes": [],
+    "competitor0": {
+     "team": [
+      "id",
+      "uid",
+      "abbreviation",
+      "displayName",
+      "shortDisplayName",
+      "name",
+      "location",
+      "color",
+      "alternateColor",
+      "isActive",
+      "logo",
+      "links"
+     ],
+     "records": [
+      {
+       "name": "All Splits",
+       "type": "total",
+       "summary": "0-0-6",
+       "abbreviation": "Total"
+      }
+     ]
+    }
+   }
+  ],
   "Premier League": [
    {
-    "name": "Brentford at Coventry City",
-    "date": "2026-12-30T19:30Z",
+    "name": "Everton at Leeds United",
+    "date": "2027-01-01T20:00Z",
     "season": {
      "year": 2026,
      "type": 14308,
@@ -397,7 +443,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "5-1-11",
+       "summary": "8-6-4",
        "abbreviation": "Total"
       }
      ]
@@ -548,8 +594,8 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "New Orleans Pelicans at Detroit Pistons",
-    "date": "2026-12-31T00:00Z",
+    "name": "San Antonio Spurs at Charlotte Hornets",
+    "date": "2026-12-31T18:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -582,17 +628,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "19-13"
+       "summary": "14-18"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "8-7"
+       "summary": "9-9"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "11-6"
+       "summary": "5-9"
       }
      ]
     }
@@ -655,8 +701,8 @@
   ],
   "NHL": [
    {
-    "name": "Washington Capitals at New York Islanders",
-    "date": "2026-12-30T21:00Z",
+    "name": "Pittsburgh Penguins at Ottawa Senators",
+    "date": "2026-12-31T19:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -692,19 +738,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "19-13-7"
+       "summary": "24-11-5"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "9-8-3"
+       "summary": "13-4-4"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "10-5-4"
+       "summary": "11-7-1"
       }
      ]
     }
@@ -739,7 +785,7 @@
   "Tennis ATP": [
    {
     "name": "Brisbane International presented by ANZ",
-    "date": "2027-01-03T05:00Z",
+    "date": "2026-12-31T05:00Z",
     "season": {
      "year": 2027,
      "type": 2
@@ -749,7 +795,7 @@
   "Tennis WTA": [
    {
     "name": "Brisbane International presented by ANZ",
-    "date": "2027-01-03T05:00Z",
+    "date": "2026-12-31T05:00Z",
     "season": {
      "year": 2027,
      "type": 2
