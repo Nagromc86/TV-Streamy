@@ -2,7 +2,7 @@
  "report": {
   "Ligue 1": {
    "ok": true,
-   "n": 18,
+   "n": 19,
    "keys": [
     "id",
     "uid",
@@ -82,7 +82,7 @@
   },
   "Serie A": {
    "ok": true,
-   "n": 40,
+   "n": 41,
    "keys": [
     "id",
     "uid",
@@ -98,7 +98,7 @@
   },
   "Bundesliga": {
    "ok": true,
-   "n": 27,
+   "n": 28,
    "keys": [
     "id",
     "uid",
@@ -140,7 +140,7 @@
   },
   "NBA": {
    "ok": true,
-   "n": 167,
+   "n": 169,
    "keys": [
     "id",
     "uid",
@@ -155,7 +155,7 @@
   },
   "NFL": {
    "ok": true,
-   "n": 38,
+   "n": 37,
    "keys": [
     "id",
     "uid",
@@ -172,7 +172,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 166,
+   "n": 162,
    "keys": [
     "id",
     "uid",
@@ -594,8 +594,8 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "San Antonio Spurs at Charlotte Hornets",
-    "date": "2026-12-31T18:00Z",
+    "name": "San Antonio Spurs at Washington Wizards",
+    "date": "2027-01-01T22:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -628,17 +628,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "14-18"
+       "summary": "12-22"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "9-9"
+       "summary": "7-9"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "5-9"
+       "summary": "5-13"
       }
      ]
     }
@@ -646,8 +646,8 @@
   ],
   "NFL": [
    {
-    "name": "Baltimore Ravens at Cincinnati Bengals",
-    "date": "2027-01-01T01:15Z",
+    "name": "Washington Commanders at Jacksonville Jaguars",
+    "date": "2027-01-02T21:30Z",
     "season": {
      "year": 2026,
      "type": 2,
@@ -683,17 +683,17 @@
        "name": "overall",
        "abbreviation": "Any",
        "type": "total",
-       "summary": "10-5"
+       "summary": "11-4"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "5-1"
+       "summary": "6-1"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "5-4"
+       "summary": "5-3"
       }
      ]
     }
@@ -701,8 +701,8 @@
   ],
   "NHL": [
    {
-    "name": "Pittsburgh Penguins at Ottawa Senators",
-    "date": "2026-12-31T19:00Z",
+    "name": "Florida Panthers at Nashville Predators",
+    "date": "2027-01-01T19:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -738,19 +738,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "24-11-5"
+       "summary": "21-10-9"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "13-4-4"
+       "summary": "9-6-4"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "11-7-1"
+       "summary": "12-4-5"
       }
      ]
     }
