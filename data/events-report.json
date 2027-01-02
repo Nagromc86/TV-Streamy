@@ -2,7 +2,7 @@
  "report": {
   "Ligue 1": {
    "ok": true,
-   "n": 19,
+   "n": 24,
    "keys": [
     "id",
     "uid",
@@ -50,7 +50,7 @@
   },
   "Premier League": {
    "ok": true,
-   "n": 30,
+   "n": 33,
    "keys": [
     "id",
     "uid",
@@ -82,7 +82,7 @@
   },
   "Serie A": {
    "ok": true,
-   "n": 41,
+   "n": 45,
    "keys": [
     "id",
     "uid",
@@ -98,7 +98,7 @@
   },
   "Bundesliga": {
    "ok": true,
-   "n": 28,
+   "n": 33,
    "keys": [
     "id",
     "uid",
@@ -155,7 +155,7 @@
   },
   "NFL": {
    "ok": true,
-   "n": 37,
+   "n": 39,
    "keys": [
     "id",
     "uid",
@@ -172,7 +172,7 @@
   },
   "NHL": {
    "ok": true,
-   "n": 162,
+   "n": 169,
    "keys": [
     "id",
     "uid",
@@ -187,7 +187,7 @@
   },
   "UFC": {
    "ok": true,
-   "n": 1,
+   "n": 2,
    "keys": [
     "id",
     "uid",
@@ -248,7 +248,7 @@
   },
   "Top 14": {
    "ok": true,
-   "n": 8,
+   "n": 14,
    "keys": [
     "id",
     "uid",
@@ -415,8 +415,8 @@
   ],
   "Premier League": [
    {
-    "name": "Everton at Leeds United",
-    "date": "2027-01-01T20:00Z",
+    "name": "Manchester United at Brighton & Hove Albion",
+    "date": "2027-01-02T12:30Z",
     "season": {
      "year": 2026,
      "type": 14308,
@@ -443,7 +443,7 @@
       {
        "name": "All Splits",
        "type": "total",
-       "summary": "8-6-4",
+       "summary": "10-4-4",
        "abbreviation": "Total"
       }
      ]
@@ -594,8 +594,8 @@
   "Ligue des nations": [],
   "NBA": [
    {
-    "name": "San Antonio Spurs at Washington Wizards",
-    "date": "2027-01-01T22:00Z",
+    "name": "Cleveland Cavaliers at Charlotte Hornets",
+    "date": "2027-01-02T18:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -628,17 +628,17 @@
        "name": "overall",
        "abbreviation": "Total",
        "type": "total",
-       "summary": "12-22"
+       "summary": "14-19"
       },
       {
        "name": "Home",
        "type": "home",
-       "summary": "7-9"
+       "summary": "9-10"
       },
       {
        "name": "Road",
        "type": "road",
-       "summary": "5-13"
+       "summary": "5-9"
       }
      ]
     }
@@ -701,8 +701,8 @@
   ],
   "NHL": [
    {
-    "name": "Florida Panthers at Nashville Predators",
-    "date": "2027-01-01T19:00Z",
+    "name": "Montreal Canadiens at Florida Panthers",
+    "date": "2027-01-02T18:00Z",
     "season": {
      "year": 2027,
      "type": 2,
@@ -738,19 +738,19 @@
        "name": "overall",
        "abbreviation": "TOTAL",
        "type": "total",
-       "summary": "21-10-9"
+       "summary": "24-11-6"
       },
       {
        "name": "Home",
        "abbreviation": "HOME",
        "type": "home",
-       "summary": "9-6-4"
+       "summary": "13-5-0"
       },
       {
        "name": "Road",
        "abbreviation": "AWAY",
        "type": "road",
-       "summary": "12-4-5"
+       "summary": "11-6-6"
       }
      ]
     }
